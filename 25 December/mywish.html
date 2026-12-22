@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101018">
+
+<title>My Wish | Our First Christmas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  min-height:100%;
+}
+
+body{
+  min-height:100svh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(ellipse at 50% 42%,#332631 0%,#1b1925 48%,#0b1019 100%);
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+}
+
+.background-glow{
+  position:fixed;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:#d9a96c;
+  filter:blur(130px);
+  opacity:.10;
+  left:50%;
+  top:42%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+
+.snow{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:440px;
+  text-align:center;
+  padding:35px 20px 65px;
+  animation:fadeIn 1.5s ease both;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.top-label{
+  color:#d9b98b;
+  font-size:10px;
+  letter-spacing:5px;
+  margin-bottom:52px;
+  font-weight:500;
+}
+
+.heading{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,9vw,45px);
+  font-weight:400;
+  color:#f2dfc3;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.subtitle{
+  font-size:9px;
+  letter-spacing:3px;
+  color:#ffffff65;
+  text-transform:uppercase;
+}
+
+.divider{
+  width:38px;
+  height:1px;
+  background:#d7b27d;
+  opacity:.7;
+  margin:36px auto;
+}
+
+.wish{
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  line-height:2;
+  font-weight:400;
+  color:#e9dfe1;
+  min-height:250px;
+  white-space:pre-line;
+}
+
+.cursor{
+  display:inline-block;
+  width:1px;
+  height:17px;
+  background:#e8c28f;
+  margin-left:3px;
+  vertical-align:middle;
+  animation:blink .8s steps(2,start) infinite;
+}
+
+@keyframes blink{
+  to{visibility:hidden}
+}
+
+.signature{
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity 1s,transform 1s;
+  margin-top:20px;
+}
+
+.signature.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.signature-line{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:16px;
+  color:#d9b98b;
+}
+
+.heart{
+  display:block;
+  font-size:16px;
+  margin-top:13px;
+  animation:heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+
+.footer{
+  position:fixed;
+  bottom:19px;
+  left:0;
+  right:0;
+  text-align:center;
+  z-index:2;
+  font-size:8px;
+  letter-spacing:3px;
+  color:#ffffff48;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+
+.replay,.continue{
+  opacity:0;
+  pointer-events:none;
+  border-radius:30px;
+  padding:11px 19px;
+  font-size:9px;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  transition:.4s;
+  transform:translateY(8px);
+}
+
+.replay{
+  border:1px solid #d9b98b65;
+  background:#ffffff08;
+  color:#e8cda9;
+}
+
+.continue{
+  border:1px solid #d9b98b;
+  background:#d9b98b;
+  color:#211923;
+  font-weight:600;
+}
+
+.buttons.show .replay,
+.buttons.show .continue{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+
+.replay:active,.continue:active{
+  transform:scale(.95);
+}
+
+@media(max-width:500px){
+  .container{
+    padding:25px 13px 65px;
+  }
+
+  .top-label{
+    margin-bottom:43px;
+    font-size:9px;
+    letter-spacing:4px;
+  }
+
+  .heading{font-size:38px}
+
+  .divider{margin:30px auto}
+
+  .wish{
+    font-size:16px;
+    line-height:2;
+    min-height:250px;
+  }
+
+  .footer{
+    bottom:15px;
+    font-size:7px;
+  }
+}
+
+@media(max-height:650px){
+  .container{
+    padding-top:20px;
+  }
+
+  .top-label{margin-bottom:25px}
+  .divider{margin:20px auto}
+  .wish{min-height:220px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<canvas class="snow" id="snow"></canvas>
+
+<main class="container">
+
+  <div class="top-label">OUR FIRST CHRISTMAS · 2026</div>
+
+  <h1 class="heading">ᴍʏ ᴡɪsʜ</h1>
+
+  <div class="subtitle">Just one little wish</div>
+
+  <div class="divider"></div>
+
+  <div class="wish" id="wish"></div>
+
+  <div class="signature" id="signature">
+    <div class="signature-line">That's my only wish.</div>
+    <span class="heart">♡</span>
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button class="replay" id="replay">READ AGAIN ↻</button>
+    <button class="continue" id="continue">CONTINUE →</button>
+  </div>
+
+</main>
+
+<div class="footer">
+  A LITTLE WISH · FROM THE HEART
+</div>
+
+<script>
+// ===================================
+// WISH TYPEWRITER
+// ===================================
+
+const wishText =
+`I don't have a thousand wishes for Christmas.
+
+I just have one.
+
+I just want you to stay in my life, always.
+
+I want to spend my whole life with you,
+sharing every little moment, every happiness
+and every difficult day.
+
+I hope that no matter where life takes us,
+we always find our way back to each other.
+
+I don't know what the future holds,
+but I know one thing —
+I want you to be a part of it. ❤️`;
+
+const wishElement=document.getElementById('wish');
+const signature=document.getElementById('signature');
+const replay=document.getElementById('replay');
+const buttons=document.getElementById('buttons');
+const continueBtn=document.getElementById('continue');
+
+let index=0;
+let typingTimer=null;
+
+function typeWish(){
+
+  clearTimeout(typingTimer);
+
+  index=0;
+  wishElement.innerHTML='<span class="cursor"></span>';
+
+  signature.classList.remove('show');
+  buttons.classList.remove('show');
+
+  function type(){
+
+    if(index<wishText.length){
+
+      const cursor=wishElement.querySelector('.cursor');
+
+      cursor.insertAdjacentText(
+        'beforebegin',
+        wishText.charAt(index)
+      );
+
+      index++;
+
+      let delay=35;
+
+      if(wishText.charAt(index-1)==='.'){
+        delay=550;
+      }
+
+      if(wishText.charAt(index-1)===','){
+        delay=250;
+      }
+
+      if(wishText.charAt(index-1)==='\n'){
+        delay=350;
+      }
+
+      typingTimer=setTimeout(type,delay);
+
+    }else{
+
+      const cursor=wishElement.querySelector('.cursor');
+
+      if(cursor)cursor.remove();
+
+      setTimeout(()=>{
+        signature.classList.add('show');
+
+        setTimeout(()=>{
+          buttons.classList.add('show');
+        },700);
+
+      },500);
+    }
+  }
+
+  type();
+}
+
+replay.addEventListener('click',typeWish);
+
+
+// ===================================
+// CONTINUE TO ENDING
+// ===================================
+
+continueBtn.addEventListener('click',()=>{
+
+  let progress=[];
+
+  try{
+    progress=JSON.parse(
+      localStorage.getItem('christmasProgress')
+    )||[];
+  }catch(e){
+    progress=[];
+  }
+
+  if(!progress.includes('mywish')){
+    progress.push('mywish');
+  }
+
+  localStorage.setItem(
+    'christmasProgress',
+    JSON.stringify(progress)
+  );
+
+  window.location.href='ending.html';
+
+});
+
+typeWish();
+
+
+// ===================================
+// SNOWFALL
+// ===================================
+
+const canvas=document.getElementById('snow');
+const ctx=canvas.getContext('2d');
+
+let width,height,flakes=[];
+
+function resizeSnow(){
+
+  const dpr=Math.min(devicePixelRatio||1,2);
+
+  width=innerWidth;
+  height=innerHeight;
+
+  canvas.width=width*dpr;
+  canvas.height=height*dpr;
+
+  canvas.style.width=width+'px';
+  canvas.style.height=height+'px';
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  flakes=Array.from({length:90},()=>({
+    x:Math.random()*width,
+    y:Math.random()*height,
+    radius:Math.random()*1.7+.4,
+    speed:Math.random()*.55+.2,
+    drift:Math.random()*.35-.17,
+    opacity:Math.random()*.45+.15
+  }));
+}
+
+function animateSnow(){
+
+  ctx.clearRect(0,0,width,height);
+
+  flakes.forEach(f=>{
+
+    ctx.beginPath();
+
+    ctx.arc(
+      f.x,
+      f.y,
+      f.radius,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fillStyle=`rgba(255,255,255,${f.opacity})`;
+    ctx.fill();
+
+    f.y+=f.speed;
+    f.x+=f.drift;
+
+    if(f.y>height+5){
+      f.y=-5;
+      f.x=Math.random()*width;
+    }
+
+    if(f.x>width)f.x=0;
+    if(f.x<0)f.x=width;
+
+  });
+
+  requestAnimationFrame(animateSnow);
+}
+
+addEventListener('resize',resizeSnow);
+
+resizeSnow();
+animateSnow();
+
+</script>
+
+</body>
+</html>

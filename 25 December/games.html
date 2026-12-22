@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Christmas Quest | Our First Christmas</title>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --gold:#f3ce89;
+ --cream:#f6e8d3;
+ --muted:#bdc9d5;
+ --panel:#192b40;
+ --red:#b84757;
+ --green:#79d5a8;
+}
+body{
+ margin:0;
+ min-height:100vh;
+ color:white;
+ font-family:'DM Sans',sans-serif;
+ background:
+ radial-gradient(ellipse at 50% -10%,#38516a 0%,transparent 48%),
+ linear-gradient(150deg,#17283b,#0c1421 75%,#080e17);
+}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.page{max-width:980px;margin:auto;padding:22px 14px 45px}
+header{text-align:center;padding:15px 0 20px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:800}
+h1{font:800 clamp(37px,8vw,58px) 'Playfair Display';margin:10px 0;text-shadow:0 5px 28px #0005}
+.subtitle{font-size:13px;line-height:1.8;color:#c4cfda}
+.panel{
+ background:linear-gradient(145deg,#20364d,#142235);
+ border:1px solid #ffffff18;border-radius:21px;padding:16px;
+ box-shadow:0 18px 45px #0005;
+}
+.progress{max-width:760px;margin:0 auto 13px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+#counter{font-size:17px;color:var(--gold)}
+.bars{display:flex;gap:6px;margin:12px 0 8px}
+.bar{height:6px;border-radius:10px;background:#3b4a5b;flex:1;transition:.4s}
+.bar.done{background:var(--green);box-shadow:0 0 12px #73d4a566}
+.note{font-size:11px;color:#aebdcb}
+.reward-reminder{
+ margin:12px auto 14px;max-width:760px;text-align:center;
+ padding:11px;border:1px solid #eac77b35;
+ background:#eac77b0c;border-radius:12px;
+ color:#f2d69e;font-size:10px;font-weight:800;letter-spacing:1px;
+}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:760px;margin:0 auto 13px}
+.nav button{
+ border:1px solid #ffffff18;background:#1b2b3e;color:#cbd5df;
+ border-radius:13px;padding:11px 4px;font-size:11px;font-weight:800;
+ transition:.2s;
+}
+.nav button.active{background:linear-gradient(120deg,#8e3546,#c34e5b);color:white;border-color:#ed9d8d}
+.nav button.done{border-color:#6ccda0;color:#9fe2bd}
+.game{max-width:900px;margin:auto}
+.heading{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:13px}
+.heading h2{font:700 23px 'Playfair Display';margin:0 0 5px}
+.heading p{font-size:12px;color:var(--muted);margin:0}
+.number{font-size:9px;letter-spacing:1.5px;color:var(--gold);white-space:nowrap;padding-top:8px}
+.stage{
+ position:relative;height:clamp(330px,58vw,510px);
+ border-radius:17px;overflow:hidden;border:1px solid #ffffff25;
+ background:#b8cdd1;box-shadow:inset 0 0 50px #0003,0 12px 28px #0003;
+}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.tag,.hud{
+ position:absolute;top:11px;background:#101b2be8;
+ border:1px solid #ffffff22;border-radius:30px;
+ padding:7px 11px;font-size:9px;letter-spacing:1px;pointer-events:none;
+ backdrop-filter:blur(8px);
+}
+.tag{left:11px}.hud{right:11px;letter-spacing:0;font-weight:700}
+.hint{text-align:center;color:#cbd5df;font-size:12px;line-height:1.7;min-height:32px;margin:12px 0}
+.tray-title{font-size:10px;letter-spacing:1.5px;color:#aebdca;font-weight:800;margin:14px 0 3px}
+.tray{display:flex;gap:9px;overflow-x:auto;padding:10px 2px 13px;scrollbar-width:thin}
+.item{
+ flex:0 0 85px;min-height:80px;border-radius:14px;
+ background:linear-gradient(145deg,#2c4258,#192a3e);
+ border:1px solid #ffffff1c;color:white;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:5px;user-select:none;touch-action:none;
+ transition:transform .2s,border-color .2s,opacity .2s;
+}
+.item:active{transform:scale(.96)}
+.item .art{font-size:28px}.item small{font-size:9px;font-weight:800}
+.item.selected{border-color:var(--gold);background:#514638}
+.item.used{opacity:.35;pointer-events:none}
+.actions{text-align:center;margin:8px 0}
+.primary{
+ border:0;border-radius:30px;padding:14px 23px;
+ background:linear-gradient(110deg,#e8b96d,#f5dfa4);
+ color:#29242a;font-size:10px;font-weight:900;letter-spacing:1px;
+ box-shadow:0 8px 24px #e9c57a35;
+}
+.primary:active{transform:scale(.97)}
+.secondary{border:1px solid #ffffff30;border-radius:30px;padding:12px 20px;background:#ffffff0c;color:white;font-size:10px;font-weight:800}
+.hidden{display:none!important}
+.toast{
+ position:fixed;z-index:90;bottom:22px;left:50%;
+ transform:translate(-50%,20px);opacity:0;background:#f1d18f;color:#282a30;
+ padding:12px 18px;border-radius:30px;font-size:11px;font-weight:800;
+ transition:.25s;white-space:nowrap;pointer-events:none;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+ position:fixed;inset:0;z-index:60;background:#050b14ed;
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;backdrop-filter:blur(12px);
+}
+.modal-card{
+ width:min(420px,100%);border:1px solid #ffffff24;border-radius:25px;
+ background:linear-gradient(145deg,#263c52,#111e30);
+ padding:28px 20px;text-align:center;box-shadow:0 25px 90px #0009;
+ animation:pop .5s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes pop{from{transform:scale(.75) translateY(25px);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-icon{font-size:60px;filter:drop-shadow(0 8px 15px #f0c46a55)}
+.modal-card h2{font:700 28px 'Playfair Display';margin:10px 0}
+.modal-card p{font-size:12px;line-height:1.8;color:#c4cfda}
+.gift-box{font-size:90px;cursor:pointer;display:inline-block;animation:giftFloat 1.5s ease-in-out infinite}
+@keyframes giftFloat{50%{transform:translateY(-10px) rotate(4deg)}}
+.snap-logo{display:inline-flex;align-items:center;gap:8px;background:#ffeb37;color:#171717;padding:10px 17px;border-radius:12px;font-weight:900;font-size:13px;margin:10px 0}
+.snap-logo span{font-size:25px}
+.reward-name{font:800 30px 'Playfair Display';color:#ffdf89;margin:12px 0}
+.party-note{font-size:11px;color:#aebdca;line-height:1.8}
+.footer{text-align:center;font-size:9px;letter-spacing:2px;color:#75879a;margin-top:22px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:white;opacity:.65;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+.confetti{position:fixed;z-index:100;top:-20px;width:9px;height:14px;pointer-events:none;animation:confettiFall linear forwards}
+@keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(900deg);opacity:.2}}
+.celebration-card{position:relative;overflow:hidden}
+.celebration-emojis{font-size:43px;animation:celebrate .8s ease-in-out infinite alternate}
+@keyframes celebrate{to{transform:scale(1.12) rotate(4deg)}}
+.celebration-card h2{color:#ffdf9a}
+@media(max-width:520px){
+ .page{padding:15px 10px 30px}
+ .stage{height:360px}
+ .heading h2{font-size:20px}
+ .item{flex-basis:76px}
+ .tag,.hud{font-size:8px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div class="snow" id="snow"></div>
+
+<main class="page">
+<header>
+ <div class="eyebrow">OUR FIRST CHRISTMAS · SPECIAL EDITION</div>
+ <h1>Christmas Quest</h1>
+ <div class="subtitle">Three little challenges. One magical Christmas.<br>Let's make this place party-ready. ✨</div>
+</header>
+
+<section class="panel progress">
+ <div class="progress-top"><span>Your Christmas Progress</span><span id="counter">0/3</span></div>
+ <div class="bars">
+  <div class="bar" id="bar0"></div>
+  <div class="bar" id="bar1"></div>
+  <div class="bar" id="bar2"></div>
+ </div>
+ <div class="note" id="progressNote">Complete all 3 challenges to unlock something special. 🎁</div>
+</section>
+
+<div class="reward-reminder">🎁 COMPLETE ALL 3 CHALLENGES TO UNLOCK A SPECIAL CHRISTMAS REWARD</div>
+
+<nav class="nav">
+ <button id="nav0" class="active" onclick="openGame(0)">🧹<br>Clean Room</button>
+ <button id="nav1" onclick="openGame(1)">🎄<br>Decorate Tree</button>
+ <button id="nav2" onclick="openGame(2)">🎂<br>Make Cake</button>
+</nav>
+
+<section class="panel game">
+
+<div id="game0">
+ <div class="heading">
+  <div><h2>Christmas Clean-up</h2><p>Clean the room and arrange the furniture.</p></div>
+  <span class="number">CHALLENGE 01</span>
+ </div>
+ <div class="stage">
+  <canvas id="roomCanvas"></canvas>
+  <div class="tag">3D ROOM · DRAG OBJECTS</div>
+  <div class="hud" id="roomHud">Trash 0/6 · Furniture 0/3</div>
+ </div>
+ <p class="hint" id="roomHint">Drag the mess into the dustbin. Drag furniture from the tray into the room.</p>
+ <div class="tray-title">DRAG FURNITURE INTO THE ROOM</div>
+ <div class="tray" id="furnitureTray">
+  <button class="item" data-type="sofa"><span class="art">🛋️</span><small>Armchair</small></button>
+  <button class="item" data-type="lamp"><span class="art">💡</span><small>Floor lamp</small></button>
+  <button class="item" data-type="table"><span class="art">🪑</span><small>Side table</small></button>
+ </div>
+ <div class="actions"><button id="roomDone" class="primary hidden" onclick="finishGame(0)">ROOM IS READY ✓</button></div>
+</div>
+
+<div id="game1" class="hidden">
+ <div class="heading">
+  <div><h2>Decorate the Christmas Tree</h2><p>Drag the decorations onto the tree.</p></div>
+  <span class="number">CHALLENGE 02</span>
+ </div>
+ <div class="stage">
+  <canvas id="treeCanvas"></canvas>
+  <div class="tag">3D CHRISTMAS LIVING ROOM</div>
+  <div class="hud" id="treeHud">Decorations 0/5</div>
+ </div>
+ <p class="hint" id="treeHint">Drag an ornament from the tray and drop it directly onto the tree.</p>
+ <div class="tray-title">CHRISTMAS DECORATIONS</div>
+ <div class="tray" id="treeTray">
+  <button class="item" data-type="red"><span class="art">🔴</span><small>Ruby bauble</small></button>
+  <button class="item" data-type="gold"><span class="art">🟡</span><small>Gold bauble</small></button>
+  <button class="item" data-type="bell"><span class="art">🔔</span><small>Golden bell</small></button>
+  <button class="item" data-type="bow"><span class="art">🎀</span><small>Ribbon bow</small></button>
+  <button class="item" data-type="star"><span class="art">⭐</span><small>Star</small></button>
+ </div>
+ <div class="actions"><button id="treeDone" class="primary hidden" onclick="finishGame(1)">TREE LOOKS BEAUTIFUL ✓</button></div>
+</div>
+
+<div id="game2" class="hidden">
+ <div class="heading">
+  <div><h2>Make a Christmas Cake</h2><p>Prepare a beautiful cake for the party.</p></div>
+  <span class="number">CHALLENGE 03</span>
+ </div>
+ <div class="stage">
+  <canvas id="cakeCanvas"></canvas>
+  <div class="tag">3D CHRISTMAS BAKERY</div>
+  <div class="hud" id="cakeHud">Step 0/4</div>
+ </div>
+ <p class="hint" id="cakeHint">Mix the ingredients, bake the cake, add frosting and decorate it.</p>
+ <div class="tray-title">YOUR BAKING TOOLS · FOLLOW THE STEPS</div>
+ <div class="tray" id="cakeTray">
+  <button class="item" data-type="mix"><span class="art">🥣</span><small>Mix batter</small></button>
+  <button class="item" data-type="bake"><span class="art">🔥</span><small>Bake cake</small></button>
+  <button class="item" data-type="cream"><span class="art">🍥</span><small>Add cream</small></button>
+  <button class="item" data-type="berries"><span class="art">🍓</span><small>Add berries</small></button>
+ </div>
+ <div class="actions"><button id="cakeDone" class="primary hidden" onclick="finishGame(2)">CAKE IS READY ✓</button></div>
+</div>
+
+<div id="completeGame" class="hidden" style="text-align:center;padding:35px 10px">
+ <div style="font-size:65px">🎉</div>
+ <h2 style="font:700 30px 'Playfair Display'">Quest Completed!</h2>
+ <p style="color:#c4cfda;font-size:13px;line-height:1.8">The room is ready, the tree is shining<br>and your Christmas cake is ready!</p>
+ <p style="color:#f3d18d;font-size:12px">Your special Christmas surprise is waiting...</p>
+ <div class="actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+  <button class="primary" onclick="showGift()">🎁 VIEW YOUR REWARD</button>
+  <button class="secondary" onclick="enterParty()">🎄 GO TO THE PARTY</button>
+ </div>
+</div>
+
+</section>
+<div class="footer">MADE WITH LOVE · OUR FIRST CHRISTMAS</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal hidden" id="partyModal">
+ <div class="modal-card">
+  <div class="modal-icon">🎄</div>
+  <div class="eyebrow">ALL THREE CHALLENGES COMPLETED</div>
+  <h2>It's Party Time!</h2>
+  <p>You did it! The room is ready, the tree is decorated and the cake is waiting.</p>
+  <button class="primary" onclick="closePartyPopup()">STAY HERE ✨</button><br><br>
+  <button class="secondary" onclick="showGift()">VIEW YOUR REWARD 🎁</button>
+ </div>
+</div>
+
+<div class="modal hidden" id="giftModal">
+ <div class="modal-card">
+  <div class="eyebrow">A LITTLE CHRISTMAS SURPRISE</div>
+  <div id="giftBox" class="gift-box" onclick="revealGift()">🎁</div>
+  <h2 id="giftTitle">A Gift For You</h2>
+  <p id="giftText">Tap the gift box to reveal your surprise.</p>
+  <div id="reward" class="hidden">
+   <div class="snap-logo"><span>👻</span> SNAPCHAT+</div>
+   <div class="reward-name">Snapchat Plus</div>
+   <p class="party-note">A little extra sparkle for your Snapchat! ✨</p>
+   <button class="primary" onclick="backToQuest()">BACK TO QUEST</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal hidden" id="celebrationModal">
+ <div class="modal-card celebration-card">
+  <div class="celebration-emojis">🎉🎊✨</div>
+  <div class="eyebrow">SURPRISE UNLOCKED</div>
+  <h2>It's yours!</h2>
+  <p>Your little Christmas surprise has arrived. Hope it makes you smile! 🎁</p>
+  <button class="primary" onclick="closeCelebration()">LET'S SEE IT ✨</button>
+ </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* -------------------------------------------------------
+   SAVE SYSTEM
+------------------------------------------------------- */
+const KEY='ourFirstChristmas_quest_v1';
+const initial={
+ completed:[false,false,false],
+ trash:[],
+ furniture:[],
+ ornaments:[],
+ cakeStep:0,
+ partyPopupSeen:false
+};
+
+function loadState(){
+ try{
+  const old=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(!old)return structuredClone(initial);
+
+  return {
+   completed:Array.isArray(old.completed)
+    ?[0,1,2].map(i=>Boolean(old.completed[i]))
+    :[false,false,false],
+   trash:Array.isArray(old.trash)?old.trash:(old.trashDone||[]),
+   furniture:Array.isArray(old.furniture)?old.furniture:(old.placedItems||[]),
+   ornaments:Array.isArray(old.ornaments)?old.ornaments:(old.treeItems||[]),
+   cakeStep:Math.max(0,Math.min(4,Number(old.cakeStep)||0)),
+   partyPopupSeen:Boolean(old.partyPopupSeen)
+  };
+ }catch(e){return structuredClone(initial)}
+}
+let state=loadState();
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+}
+function toast(message){
+ const el=document.getElementById('toast');
+ el.textContent=message;
+ el.classList.add('show');
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.classList.remove('show'),1900);
+}
+
+/* -------------------------------------------------------
+   PROGRESS + NAVIGATION
+------------------------------------------------------- */
+function progress(){
+ const count=state.completed.filter(Boolean).length;
+ document.getElementById('counter').textContent=count+'/3';
+
+ for(let i=0;i<3;i++){
+  document.getElementById('bar'+i).classList.toggle('done',state.completed[i]);
+  document.getElementById('nav'+i).classList.toggle('done',state.completed[i]);
+ }
+
+ const notes=[
+  'Complete all 3 challenges to unlock your special reward. 🎁',
+  'Two challenges completed! Your surprise is getting closer. ✨',
+  'One more challenge! Your surprise is almost here! 🎄',
+  'All challenges completed! Your surprise is waiting! 🎉'
+ ];
+ document.getElementById('progressNote').textContent=notes[count];
+
+ if(count===3){
+  for(let i=0;i<3;i++)document.getElementById('game'+i).classList.add('hidden');
+  document.getElementById('completeGame').classList.remove('hidden');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ }
+}
+
+window.openGame=n=>{
+ if(n<0||n>2||state.completed[n]||state.completed.every(Boolean))return;
+
+ for(let i=0;i<3;i++){
+  document.getElementById('game'+i).classList.toggle('hidden',i!==n);
+  document.getElementById('nav'+i).classList.toggle('active',i===n);
+ }
+ setTimeout(()=>worlds[n]?.resize(),60);
+};
+
+window.finishGame=n=>{
+ if(state.completed[n])return;
+
+ if(n===0&&(state.trash.length<6||state.furniture.length<3))
+  return toast('Finish the room first!');
+ if(n===1&&state.ornaments.length<5)
+  return toast('Decorate the whole tree first!');
+ if(n===2&&state.cakeStep<4)
+  return toast('Finish baking your cake first!');
+
+ state.completed[n]=true;
+ save();
+ progress();
+
+ toast(['Room ready! 🧹','Your tree looks magical! 🎄','Cake is ready! 🎂'][n]);
+
+ if(state.completed.every(Boolean)){
+  setTimeout(window.showPartyPopupOnce,900);
+ }else{
+  setTimeout(()=>openGame(state.completed.findIndex(v=>!v)),800);
+ }
+};
+
+window.showPartyPopupOnce=()=>{
+ if(!state.completed.every(Boolean)||state.partyPopupSeen)return;
+ state.partyPopupSeen=true;
+ save();
+ document.getElementById('partyModal').classList.remove('hidden');
+};
+window.closePartyPopup=()=>{
+ document.getElementById('partyModal').classList.add('hidden');
+};
+window.showGift=()=>{
+ if(!state.completed.every(Boolean))return;
+ document.getElementById('partyModal').classList.add('hidden');
+ document.getElementById('giftModal').classList.remove('hidden');
+};
+window.revealGift=()=>{
+ if(!state.completed.every(Boolean))return;
+ if(!document.getElementById('reward').classList.contains('hidden'))return;
+
+ document.getElementById('giftBox').classList.add('hidden');
+ document.getElementById('giftTitle').textContent='Your Surprise Is Here!';
+ document.getElementById('giftText').textContent='A little something special, just for you.';
+ document.getElementById('reward').classList.remove('hidden');
+
+ playCelebrationSound();
+ launchConfetti(110);
+
+ /* Celebration appears only after the gift is tapped. */
+ setTimeout(()=>{
+  document.getElementById('celebrationModal').classList.remove('hidden');
+ },350);
+};
+window.closeCelebration=()=>{
+ document.getElementById('celebrationModal').classList.add('hidden');
+};
+window.backToQuest=()=>{
+ document.getElementById('giftModal').classList.add('hidden');
+ document.getElementById('completeGame').classList.remove('hidden');
+};
+window.enterParty=()=>{
+ if(!state.completed.every(Boolean))return;
+ localStorage.setItem('ourFirstChristmas_party_ready','true');
+ location.href='party.html';
+};
+
+/* -------------------------------------------------------
+   CELEBRATION EFFECTS
+------------------------------------------------------- */
+function launchConfetti(amount=65){
+ const colors=['#f5d17d','#e75c69','#74d8ad','#ffffff','#b9a0f5'];
+ for(let i=0;i<amount;i++){
+  const p=document.createElement('i');
+  p.className='confetti';
+  p.style.left=Math.random()*100+'vw';
+  p.style.background=colors[i%colors.length];
+  p.style.animationDuration=(2.2+Math.random()*2.5)+'s';
+  p.style.setProperty('--drift',(Math.random()*240-120)+'px');
+  p.style.borderRadius=Math.random()>.5?'50%':'2px';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),5000);
+ }
+}
+function playCelebrationSound(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  const ctx=new AC();
+  const notes=[523.25,659.25,783.99,1046.5];
+
+  notes.forEach((freq,i)=>{
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   osc.type='sine';
+   osc.frequency.value=freq;
+   const start=ctx.currentTime+i*.13;
+   gain.gain.setValueAtTime(.0001,start);
+   gain.gain.exponentialRampToValueAtTime(.18,start+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,start+.55);
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+   osc.start(start);
+   osc.stop(start+.58);
+  });
+  setTimeout(()=>ctx.close(),1500);
+ }catch(e){}
+}
+
+/* -------------------------------------------------------
+   THREE.JS MATERIALS + TEXTURES
+------------------------------------------------------- */
+function canvasTexture(base,detail='grain'){
+ const c=document.createElement('canvas');
+ c.width=512;c.height=512;
+ const x=c.getContext('2d');
+ x.fillStyle=base;
+ x.fillRect(0,0,512,512);
+
+ if(detail==='wood'){
+  for(let i=0;i<90;i++){
+   x.strokeStyle=`rgba(${i%2?45:255},${i%2?25:180},${i%2?12:120},${Math.random()*.12})`;
+   x.lineWidth=1+Math.random()*4;
+   x.beginPath();
+   let y=Math.random()*512;
+   x.moveTo(0,y);
+   x.bezierCurveTo(140,y-15,300,y+20,512,y-5);
+   x.stroke();
+  }
+  for(let i=0;i<18;i++){
+   x.strokeStyle='#4b302222';
+   x.beginPath();
+   x.ellipse(Math.random()*512,Math.random()*512,20+Math.random()*65,3+Math.random()*8,0,0,Math.PI*2);
+   x.stroke();
+  }
+ }else if(detail==='fabric'){
+  for(let i=0;i<512;i+=5){
+   x.strokeStyle='rgba(255,255,255,.08)';
+   x.beginPath();x.moveTo(i,0);x.lineTo(i,512);x.stroke();
+   x.strokeStyle='rgba(0,0,0,.07)';
+   x.beginPath();x.moveTo(0,i);x.lineTo(512,i);x.stroke();
+  }
+ }else if(detail==='wall'){
+  for(let i=0;i<5000;i++){
+   x.fillStyle=Math.random()>.5?'rgba(255,255,255,.05)':'rgba(0,0,0,.035)';
+   x.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*3,1+Math.random()*3);
+  }
+ }else if(detail==='sponge'){
+  for(let i=0;i<1800;i++){
+   x.fillStyle='rgba(95,49,19,.12)';
+   x.beginPath();
+   x.arc(Math.random()*512,Math.random()*512,1+Math.random()*3,0,Math.PI*2);
+   x.fill();
+  }
+ }else if(detail==='rug'){
+  for(let i=0;i<512;i+=8){
+   x.strokeStyle='rgba(255,255,255,.10)';
+   x.beginPath();x.moveTo(i,0);x.lineTo(i,512);x.stroke();
+  }
+ }
+ const t=new THREE.CanvasTexture(c);
+ t.colorSpace=THREE.SRGBColorSpace;
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ t.anisotropy=4;
+ return t;
+}
+
+const woodTex=canvasTexture('#987052','wood');
+const wallTex=canvasTexture('#e8dfd1','wall');
+const fabricTex=canvasTexture('#a94f58','fabric');
+const spongeTex=canvasTexture('#c98b4b','sponge');
+const rugTex=canvasTexture('#7c343b','rug');
+
+const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const M={
+ wall:new THREE.MeshStandardMaterial({map:wallTex,roughness:.95}),
+ floor:new THREE.MeshStandardMaterial({map:woodTex,roughness:.82}),
+ wood:new THREE.MeshStandardMaterial({map:woodTex,roughness:.8}),
+ dark:mat('#51372e'),
+ green:mat('#125c40'),
+ green2:mat('#1e7650'),
+ gold:mat('#edc66e',.22,.65),
+ red:mat('#bd354b'),
+ white:mat('#f5ead8'),
+ cream:mat('#f3dfc5'),
+ rug:new THREE.MeshStandardMaterial({map:rugTex,roughness:1}),
+ sofa:new THREE.MeshStandardMaterial({color:'#bd5961',map:fabricTex,roughness:.95}),
+ sponge:new THREE.MeshStandardMaterial({map:spongeTex,roughness:.85})
+};
+
+function box(g,w,h,d,ma,x,y,z){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ma);
+ o.position.set(x,y,z);
+ o.castShadow=true;o.receiveShadow=true;
+ g.add(o);return o;
+}
+function sphere(g,r,ma,x,y,z){
+ const o=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),ma);
+ o.position.set(x,y,z);
+ o.castShadow=true;o.receiveShadow=true;
+ g.add(o);return o;
+}
+function cylinder(g,rt,rb,h,ma,x,y,z){
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,40),ma);
+ o.position.set(x,y,z);
+ o.castShadow=true;o.receiveShadow=true;
+ g.add(o);return o;
+}
+function cone(g,r,h,ma,x,y,z){
+ const o=new THREE.Mesh(new THREE.ConeGeometry(r,h,32),ma);
+ o.position.set(x,y,z);
+ o.castShadow=true;o.receiveShadow=true;
+ g.add(o);return o;
+}
+function plane(g,w,h,ma,x,y,z,rx=0){
+ const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),ma);
+ o.position.set(x,y,z);
+ o.rotation.x=rx;
+ o.receiveShadow=true;
+ g.add(o);return o;
+}
+function torus(g,r,t,ma,x,y,z,rx=0){
+ const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,64),ma);
+ o.position.set(x,y,z);o.rotation.x=rx;
+ o.castShadow=true;g.add(o);return o;
+}
+
+/* -------------------------------------------------------
+   WORLD SETUP
+------------------------------------------------------- */
+function setup(canvas,bg,options={}){
+ const scene=new THREE.Scene();
+ scene.background=new THREE.Color(bg);
+ scene.fog=new THREE.Fog(bg,options.fogNear||14,options.fogFar||32);
+
+ const camera=new THREE.PerspectiveCamera(options.fov||38,1,.1,100);
+ camera.position.set(...(options.camera||[7,7,10]));
+ camera.lookAt(...(options.lookAt||[0,1.5,0]));
+
+ const renderer=new THREE.WebGLRenderer({
+  canvas,antialias:true,alpha:false,powerPreference:'high-performance'
+ });
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.18;
+
+ scene.add(new THREE.HemisphereLight('#f5f8ff','#665044',1.8));
+
+ const sun=new THREE.DirectionalLight('#fff0d6',2.5);
+ sun.position.set(-4,9,6);
+ sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);
+ sun.shadow.camera.left=-10;
+ sun.shadow.camera.right=10;
+ sun.shadow.camera.top=10;
+ sun.shadow.camera.bottom=-10;
+ scene.add(sun);
+
+ const fill=new THREE.DirectionalLight('#b5d8ff',.75);
+ fill.position.set(5,5,-5);
+ scene.add(fill);
+
+ const spot=new THREE.SpotLight('#ffe0a8',30,24,Math.PI/5,.5,1.2);
+ spot.position.set(1,8,5);
+ spot.target.position.set(0,0,0);
+ spot.castShadow=true;
+ scene.add(spot,spot.target);
+
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),M.floor);
+ ground.rotation.x=-Math.PI/2;
+ ground.position.y=-.04;
+ ground.receiveShadow=true;
+ scene.add(ground);
+
+ const world=new THREE.Group();
+ scene.add(world);
+
+ const ray=new THREE.Raycaster();
+ const pointer=new THREE.Vector2();
+
+ function resize(){
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  renderer.setSize(r.width,r.height,false);
+  camera.aspect=r.width/r.height;
+  camera.updateProjectionMatrix();
+ }
+ function render(){renderer.render(scene,camera)}
+ resize();
+
+ return {scene,camera,renderer,world,ray,pointer,resize,render,canvas};
+}
+
+const worlds=[];
+
+/* -------------------------------------------------------
+   ROOM CHALLENGE
+------------------------------------------------------- */
+const room=setup(
+ document.getElementById('roomCanvas'),
+ '#b9d1d5',
+ {camera:[7,7,10],lookAt:[0,1.5,0]}
+);
+worlds[0]=room;
+const rg=room.world;
+
+box(rg,10,5,.2,M.wall,0,2.5,-3);
+box(rg,.2,5,6,M.wall,-5,2.5,0);
+
+/* Window */
+box(rg,2.5,1.8,.12,mat('#55798b'),-2.8,3,-2.84);
+box(rg,2.25,1.55,.08,mat('#8ebac9'),-2.8,3,-2.75);
+box(rg,.07,1.65,.08,M.white,-2.8,3,-2.68);
+box(rg,2.3,.07,.08,M.white,-2.8,3,-2.68);
+
+/* Sofa */
+box(rg,2.1,.55,1, M.sofa,-1.5,.5,-1.3);
+box(rg,2.2,.85,.25,M.sofa,-1.5,.9,-1.75);
+box(rg,.28,.75,.9,M.sofa,-2.6,.7,-1.3);
+box(rg,.28,.75,.9,M.sofa,-.4,.7,-1.3);
+
+/* Rug + table */
+const rug=new THREE.Mesh(new THREE.CylinderGeometry(2,2,.04,48),M.rug);
+rug.scale.z=.65;
+rug.position.set(.4,.02,.5);
+rg.add(rug);
+box(rg,1.4,.13,.85,M.wood,1.5,.6,0);
+for(const x of [1,2])for(const z of [-.3,.3])
+ box(rg,.09,.55,.09,M.dark,x,.28,z);
+
+/* Dustbin */
+cylinder(rg,.43,.34,.72,mat('#426b76'),3.8,.37,1.7);
+cylinder(rg,.45,.45,.08,M.white,3.8,.75,1.7);
+cylinder(rg,.34,.34,.04,mat('#1b2e38'),3.8,.8,1.7);
+
+/* Warm fairy lights */
+const roomLights=[];
+for(let i=0;i<10;i++){
+ const bulb=sphere(rg,.055,mat('#ffd47c'),-4.4+i*.9,4.4,-2.8);
+ roomLights.push(bulb);
+}
+
+/* Trash objects */
+const trashObjects=[];
+const trashPositions=[
+ [-3.5,.15,1.4],[-2.2,.15,2.2],[-.8,.15,2.3],
+ [.6,.15,2],[2,.15,1.6],[3,.15,.3]
+];
+trashPositions.forEach((p,i)=>{
+ const o=new THREE.Group();
+ o.position.set(...p);
+ o.userData.trashId=i;
+
+ if(i===0)box(o,.5,.18,.35,mat('#e8d1a9'),0,0,0);
+ if(i===1)sphere(o,.22,mat('#dba0a5'),0,.05,0);
+ if(i===2)box(o,.38,.35,.3,mat('#b9c4c9'),0,.16,0);
+ if(i===3)box(o,.5,.06,.3,mat('#e0bd77'),0,.06,0);
+ if(i===4)cylinder(o,.15,.15,.3,mat('#b6c3c7'),0,.15,0);
+ if(i===5)box(o,.4,.3,.12,mat('#d4a5a1'),0,.15,0);
+
+ rg.add(o);
+ trashObjects.push(o);
+});
+
+function makeFurniture(type,pos){
+ const o=new THREE.Group();
+ o.position.copy(pos);
+
+ if(type==='sofa'){
+  box(o,1,.7,.75,M.sofa,0,.4,0);
+  box(o,1.1,.15,.8,mat('#e4b59d'),0,.8,0);
+  box(o,.15,.65,.8,mat('#a95751'),-.48,.55,0);
+  box(o,.15,.65,.8,mat('#a95751'),.48,.55,0);
+  box(o,.32,.28,.08,mat('#e5c9a9'),-.2,.67,.35);
+  box(o,.32,.28,.08,mat('#e5c9a9'),.2,.67,.35);
+ }
+ if(type==='lamp'){
+  cylinder(o,.2,.25,.12,M.gold,0,.06,0);
+  cylinder(o,.055,.055,1.35,M.dark,0,.75,0);
+  cone(o,.35,.48,mat('#f3d18c'),0,1.65,0);
+  const glow=new THREE.PointLight('#ffdda1',1.4,3);
+  glow.position.set(0,1.6,0);
+  o.add(glow);
+ }
+ if(type==='table'){
+  box(o,.9,.12,.7,M.wood,0,.65,0);
+  for(const x of [-.34,.34])for(const z of [-.24,.24])
+   box(o,.08,.62,.08,M.dark,x,.31,z);
+  sphere(o,.11,M.gold,0,.78,0);
+ }
+ rg.add(o);
+ return o;
+}
+
+let roomFurniture=[];
+let activeDrag=null;
+let dragSource=null;
+
+function screenRay(w,e){
+ const r=w.canvas.getBoundingClientRect();
+ w.pointer.set(
+  (e.clientX-r.left)/r.width*2-1,
+  -((e.clientY-r.top)/r.height)*2+1
+ );
+ w.ray.setFromCamera(w.pointer,w.camera);
+ return w.ray;
+}
+function groundPoint(w,e){
+ const ray=screenRay(w,e);
+ const plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+ const p=new THREE.Vector3();
+ return ray.ray.intersectPlane(plane,p)?p:null;
+}
+
+function refreshRoom(){
+ document.getElementById('roomHud').textContent=
+  `Trash ${state.trash.length}/6 · Furniture ${state.furniture.length}/3`;
+
+ document.getElementById('roomDone').classList.toggle(
+  'hidden',state.trash.length<6||state.furniture.length<3
+ );
+
+ document.getElementById('roomHint').textContent=
+  state.trash.length<6
+   ?`Drag the remaining ${6-state.trash.length} mess items into the dustbin.`
+   :`Now place ${Math.max(0,3-state.furniture.length)} more furniture item(s).`;
+}
+
+function roomPointerDown(e){
+ const ray=screenRay(room,e);
+ const visibleTrash=trashObjects.filter(o=>o.visible);
+ const hits=ray.intersectObjects(
+  visibleTrash.flatMap(o=>o.children),true
+ );
+
+ if(hits.length){
+  let obj=hits[0].object;
+  while(obj.parent&&obj.userData.trashId===undefined)obj=obj.parent;
+
+  if(obj.userData.trashId!==undefined){
+   activeDrag=obj;
+   dragSource='trash';
+   room.canvas.setPointerCapture(e.pointerId);
+  }
+ }
+}
+function roomPointerMove(e){
+ if(!activeDrag||dragSource!=='trash')return;
+ const p=groundPoint(room,e);
+ if(p){
+  activeDrag.position.x=p.x;
+  activeDrag.position.z=p.z;
+  activeDrag.position.y=.18;
+ }
+}
+function roomPointerUp(){
+ if(!activeDrag||dragSource!=='trash')return;
+
+ const id=activeDrag.userData.trashId;
+ if(Math.hypot(activeDrag.position.x-3.8,activeDrag.position.z-1.7)<1.2){
+  activeDrag.visible=false;
+  if(!state.trash.includes(id))state.trash.push(id);
+  save();
+  toast('Into the bin! 🗑️');
+ }else{
+  toast('Drop it into the dustbin!');
+ }
+ activeDrag=null;
+ dragSource=null;
+ refreshRoom();
+}
+
+room.canvas.addEventListener('pointerdown',roomPointerDown);
+room.canvas.addEventListener('pointermove',roomPointerMove);
+room.canvas.addEventListener('pointerup',roomPointerUp);
+room.canvas.addEventListener('pointercancel',roomPointerUp);
+
+function restoreRoom(){
+ trashObjects.forEach(o=>{
+  if(state.trash.includes(o.userData.trashId))o.visible=false;
+ });
+
+ const spots=[
+  [-3.6,0,1.8],[-3.5,0,.2],[2.8,0,-.5]
+ ];
+
+ state.furniture.slice(0,3).forEach((type,i)=>{
+  roomFurniture.push(makeFurniture(type,new THREE.Vector3(...spots[i])));
+ });
+
+ document.querySelectorAll('#furnitureTray .item').forEach(b=>{
+  if(state.furniture.includes(b.dataset.type))b.classList.add('used');
+ });
+ refreshRoom();
+}
+restoreRoom();
+
+document.querySelectorAll('#furnitureTray .item').forEach(btn=>{
+ btn.addEventListener('pointerdown',e=>{
+  if(btn.classList.contains('used'))return;
+  e.preventDefault();
+  activeDrag=btn;
+  dragSource='furniture';
+  btn.setPointerCapture(e.pointerId);
+ });
+
+ btn.addEventListener('pointerup',e=>{
+  if(dragSource!=='furniture'||activeDrag!==btn)return;
+
+  const r=room.canvas.getBoundingClientRect();
+  const inside=
+   e.clientX>=r.left&&e.clientX<=r.right&&
+   e.clientY>=r.top&&e.clientY<=r.bottom;
+
+  if(inside){
+   const p=groundPoint(room,e);
+   if(p&&p.x>-4.5&&p.x<4.5&&p.z>-.5&&p.z<2.8){
+    const type=btn.dataset.type;
+    if(!state.furniture.includes(type)){
+     roomFurniture.push(makeFurniture(type,p));
+     state.furniture.push(type);
+     btn.classList.add('used');
+     save();
+     refreshRoom();
+     toast('Furniture placed! ✨');
+    }
+   }
+  }
+  activeDrag=null;
+  dragSource=null;
+ });
+
+ btn.addEventListener('pointercancel',()=>{
+  activeDrag=null;dragSource=null;
+ });
+});
+
+/* -------------------------------------------------------
+   TREE CHALLENGE — FURNISHED CHRISTMAS LIVING ROOM
+------------------------------------------------------- */
+const tree=setup(
+ document.getElementById('treeCanvas'),
+ '#9fb9c7',
+ {camera:[7.8,6.8,10.8],lookAt:[0,1.85,0],fov:37,fogNear:15,fogFar:34}
+);
+worlds[1]=tree;
+const tg=tree.world;
+
+/* Room shell */
+box(tg,11,6,.25,mat('#e8dfd1'),0,3,-3.5);
+box(tg,.25,6,7,mat('#d5c5b5'),-5.5,3,0);
+box(tg,11,.22,7,mat('#76543d'),0,-.12,0);
+
+/* Wall paneling */
+for(let x=-4.8;x<=4.8;x+=1.2){
+ box(tg,.035,5.7,.035,mat('#c8b5a2'),x,2.9,-3.34);
+}
+box(tg,10.7,.12,.08,mat('#9c765a'),0,.45,-3.3);
+box(tg,10.7,.12,.08,mat('#9c765a'),0,5.6,-3.3);
+
+/* Large winter window on left side */
+box(tg,2.25,2.35,.14,mat('#4b6576'),-3.65,3.65,-3.28);
+box(tg,2.05,2.15,.06,mat('#9fc6d7'),-3.65,3.65,-3.18);
+box(tg,.07,2.2,.1,M.white,-3.65,3.65,-3.08);
+box(tg,2.1,.07,.1,M.white,-3.65,3.65,-3.08);
+box(tg,2.35,.12,.16,M.wood,-3.65,2.47,-3.08);
+box(tg,2.35,.12,.16,M.wood,-3.65,4.82,-3.08);
+
+/* Window snowflakes outside */
+const windowSnow=[];
+for(let i=0;i<24;i++){
+ const flake=sphere(tg,.025+Math.random()*.025,M.white,
+  -4.55+Math.random()*1.8,2.7+Math.random()*1.8,-3.05);
+ windowSnow.push(flake);
+}
+
+/* Fireplace on right wall */
+const fireplace=new THREE.Group();
+fireplace.position.set(3.55,0,-3.08);
+tg.add(fireplace);
+box(fireplace,2.05,1.8,.35,mat('#a78b76'),0,.95,0);
+box(fireplace,1.65,1.15,.12,mat('#332a2a'),0,.9,.22);
+box(fireplace,2.3,.16,.5,M.wood,0,1.92,.02);
+box(fireplace,2.3,.12,.5,M.wood,0,.04,.02);
+box(fireplace,.15,1.8,.4,M.wood,-1.03,.95,.02);
+box(fireplace,.15,1.8,.4,M.wood,1.03,.95,.02);
+
+/* Fire animation */
+const fireGroup=new THREE.Group();
+fireGroup.position.set(3.55,.65,-2.76);
+tg.add(fireGroup);
+const fireMat1=new THREE.MeshStandardMaterial({
+ color:'#ff7b32',emissive:'#ed4c16',emissiveIntensity:1.7,roughness:.4
+});
+const fireMat2=new THREE.MeshStandardMaterial({
+ color:'#ffd16b',emissive:'#ff9c32',emissiveIntensity:1.8,roughness:.35
+});
+const fireFlames=[];
+for(let i=0;i<5;i++){
+ const f=cone(fireGroup,.18,.68, i%2?fireMat1:fireMat2,
+  -.48+i*.24,.32+Math.random()*.08,0);
+ f.rotation.z=(Math.random()-.5)*.35;
+ fireFlames.push(f);
+}
+const fireLight=new THREE.PointLight('#ff8b38',2.8,6);
+fireLight.position.set(3.55,1.2,-2.25);
+tg.add(fireLight);
+
+/* Sofa on the left */
+const treeSofa=new THREE.Group();
+treeSofa.position.set(-3.2,.05,.3);
+treeSofa.rotation.y=.18;
+tg.add(treeSofa);
+box(treeSofa,2.2,.55,.9,mat('#8e3f49'),0,.42,0);
+box(treeSofa,2.25,.75,.24,mat('#9d4a53'),0,.9,-.34);
+box(treeSofa,.25,.78,.9,mat('#79343e'),-1.05,.68,0);
+box(treeSofa,.25,.78,.9,mat('#79343e'),1.05,.68,0);
+box(treeSofa,.55,.32,.12,mat('#d8b49b'),-.48,.7,.46);
+box(treeSofa,.55,.32,.12,mat('#d8b49b'),.42,.7,.46);
+
+/* Sofa legs */
+for(const x of [-.85,.85])for(const z of [-.28,.28])
+ box(treeSofa,.1,.25,.1,M.dark,x,.12,z);
+
+/* Side table and lamp */
+const sideTable=new THREE.Group();
+sideTable.position.set(-4.45,0,1.35);
+tg.add(sideTable);
+box(sideTable,.8,.12,.65,M.wood,0,.68,0);
+for(const x of [-.3,.3])for(const z of [-.22,.22])
+ box(sideTable,.07,.65,.07,M.dark,x,.32,z);
+cylinder(sideTable,.12,.15,.08,M.gold,0,.8,0);
+cylinder(sideTable,.045,.045,.55,M.dark,0,1.1,0);
+cone(sideTable,.25,.35,mat('#e6c99d'),0,1.52,0);
+
+/* Coffee table */
+const coffeeTable=new THREE.Group();
+coffeeTable.position.set(0,0,2.1);
+tg.add(coffeeTable);
+box(coffeeTable,1.65,.12,.85,M.wood,0,.55,0);
+for(const x of [-.65,.65])for(const z of [-.3,.3])
+ box(coffeeTable,.09,.52,.09,M.dark,x,.26,z);
+sphere(coffeeTable,.13,M.gold,-.3,.7,0);
+cylinder(coffeeTable,.11,.11,.08,mat('#9b493e'),.3,.7,0);
+
+/* Big rug */
+const treeRug=new THREE.Mesh(
+ new THREE.CylinderGeometry(3.25,3.25,.055,64),
+ new THREE.MeshStandardMaterial({color:'#733b43',roughness:1})
+);
+treeRug.scale.z=.73;
+treeRug.position.set(0,.02,1);
+treeRug.receiveShadow=true;
+tg.add(treeRug);
+torus(tg,3.08,.035,M.gold,0,.06,1,Math.PI/2);
+
+/* Christmas tree base and trunk */
+const treeBase=cylinder(tg,1.3,1.3,.16,M.wood,0,.08,0);
+cylinder(tg,1.15,1.15,.08,M.gold,0,.19,0);
+cylinder(tg,.25,.3,.9,M.dark,0,.65,0);
+
+/* Tree branches — layered foliage */
+const foliageMats=[
+ mat('#0d573b',.92),
+ mat('#126b45',.9),
+ mat('#19764b',.9),
+ mat('#238354',.9)
+];
+const treeLayers=[
+ {y:1.45,r:1.8,h:2.15},
+ {y:2.25,r:1.55,h:2.0},
+ {y:3.02,r:1.25,h:1.8},
+ {y:3.72,r:.88,h:1.55}
+];
+
+treeLayers.forEach((layer,index)=>{
+ const layerMesh=cone(
+  tg,layer.r,layer.h,foliageMats[index%foliageMats.length],
+  0,layer.y,0
+ );
+ layerMesh.geometry= new THREE.ConeGeometry(layer.r,layer.h,48,5);
+ layerMesh.castShadow=true;
+ layerMesh.receiveShadow=true;
+
+ /* Small branch tips around each tier */
+ const count=22-index*2;
+ for(let i=0;i<count;i++){
+  const a=i/count*Math.PI*2;
+  const y=layer.y-layer.h*.22+Math.random()*.55;
+  const r=layer.r*(.72+Math.random()*.2);
+  const tip=cone(
+   tg,.13+Math.random()*.08,.48+Math.random()*.32,
+   foliageMats[(i+index)%foliageMats.length],
+   Math.cos(a)*r,y,Math.sin(a)*r
+  );
+  tip.rotation.z=Math.cos(a)*-.25;
+  tip.rotation.x=Math.sin(a)*.25;
+ }
+});
+
+/* Tree garlands */
+for(let j=0;j<4;j++){
+ const points=[];
+ for(let k=0;k<=120;k++){
+  const t=k/120;
+  const y=.75+j*.78+t*.52;
+  const r=(1.72-j*.28)*(1-t*.48);
+  const a=t*Math.PI*5.3+j*.5;
+  points.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r));
+ }
+ const curve=new THREE.CatmullRomCurve3(points);
+ const garland=new THREE.Mesh(
+  new THREE.TubeGeometry(curve,150,.027,7,false),
+  j%2?M.gold:mat('#b33d4b',.4,.2)
+ );
+ garland.castShadow=true;
+ tg.add(garland);
+}
+
+/* Tree topper */
+const treeStar=new THREE.Mesh(new THREE.OctahedronGeometry(.34),M.gold);
+treeStar.position.set(0,4.82,0);
+treeStar.castShadow=true;
+tg.add(treeStar);
+const starGlow=new THREE.PointLight('#ffda8a',1.8,3);
+starGlow.position.set(0,4.8,.1);
+tg.add(starGlow);
+
+/* Tree lights */
+const treeLights=[];
+for(let i=0;i<38;i++){
+ const a=i*2.4;
+ const y=.9+(i%13)*.3;
+ const r=1.68-(y-.9)*.34;
+ const bulb=sphere(
+  tg,.045+(i%3)*.008,
+  new THREE.MeshStandardMaterial({
+   color:'#fff0bd',emissive:'#ffcb65',emissiveIntensity:1.1,
+   roughness:.2,metalness:.1
+  }),
+  Math.cos(a)*r,y,Math.sin(a)*r
+ );
+ treeLights.push(bulb);
+}
+
+/* Presents around tree */
+function makePresent(x,z,color,ribbon){
+ const g=new THREE.Group();
+ g.position.set(x,.12,z);
+ tg.add(g);
+ box(g,.55,.45,.5,mat(color,.5),0,.23,0);
+ box(g,.58,.08,.53,mat(ribbon,.35,.25),0,.48,0);
+ box(g,.09,.49,.54,mat(ribbon,.3,.25),0,.25,0);
+ box(g,.58,.49,.09,mat(ribbon,.3,.25),0,.25,0);
+ torus(g,.13,.035,mat(ribbon,.3,.25),-.09,.58,0,Math.PI/2);
+ torus(g,.13,.035,mat(ribbon,.3,.25),.09,.58,0,Math.PI/2);
+ return g;
+}
+makePresent(-1.65,.45,'#9f3444','#e7c16d');
+makePresent(1.7,.6,'#315e50','#d9b16b');
+makePresent(.95,-.85,'#b84a50','#f0d38c');
+makePresent(-1.1,-.8,'#345b76','#e6c16e');
+
+/* Ornaments */
+const ornamentMaterials={
+ red:mat('#d83d51',.2,.35),
+ gold:mat('#f4c96c',.18,.65),
+ bell:mat('#eec46d',.2,.7),
+ bow:mat('#e86a80'),
+ star:mat('#f4ce75',.2,.5)
+};
+
+function addOrnament(type,p){
+ const o=new THREE.Group();
+
+ if(type==='bell'){
+  cylinder(o,.12,.19,.28,ornamentMaterials.bell,0,0,0);
+  sphere(o,.06,ornamentMaterials.gold,0,.16,0);
+  sphere(o,.045,M.white,0,-.16,0);
+ }else if(type==='bow'){
+  const a=new THREE.Mesh(
+   new THREE.TorusGeometry(.13,.045,8,20),ornamentMaterials.bow
+  );
+  a.position.x=-.1;o.add(a);
+  const b=a.clone();b.position.x=.1;o.add(b);
+  sphere(o,.06,M.gold,0,0,.04);
+ }else if(type==='star'){
+  o.add(new THREE.Mesh(new THREE.OctahedronGeometry(.18),M.gold));
+ }else{
+  sphere(o,.16,ornamentMaterials[type]||M.red,0,0,0);
+  cylinder(o,.045,.045,.07,M.gold,0,.16,0);
+ }
+ o.position.copy(p);
+ tg.add(o);
+ return o;
+}
+
+const treeSpots=[
+ [-.75,1.3,.9],
+ [.7,1.7,.8],
+ [-.4,2.45,1],
+ [.5,3.1,.7],
+ [0,3.8,.2]
+];
+
+state.ornaments.slice(0,5).forEach((type,i)=>{
+ addOrnament(type,new THREE.Vector3(...treeSpots[i]));
+});
+
+function updateTree(){
+ const n=state.ornaments.length;
+ document.getElementById('treeHud').textContent=`Decorations ${n}/5`;
+ document.getElementById('treeHint').textContent=
+  n>=5
+   ?'Your Christmas tree is sparkling! 🎄'
+   :`Drag ${5-n} more decoration(s) onto the tree.`;
+
+ document.getElementById('treeDone').classList.toggle('hidden',n<5);
+
+ document.querySelectorAll('#treeTray .item').forEach(b=>{
+  b.classList.toggle('used',state.ornaments.includes(b.dataset.type));
+ });
+}
+updateTree();
+
+let draggingDecoration=null;
+document.querySelectorAll('#treeTray .item').forEach(btn=>{
+ btn.addEventListener('pointerdown',e=>{
+  if(btn.classList.contains('used'))return;
+  e.preventDefault();
+  draggingDecoration=btn.dataset.type;
+  btn.setPointerCapture(e.pointerId);
+  btn.classList.add('selected');
+ });
+
+ btn.addEventListener('pointerup',e=>{
+  if(!draggingDecoration)return;
+
+  const r=tree.canvas.getBoundingClientRect();
+  const inside=
+   e.clientX>=r.left&&e.clientX<=r.right&&
+   e.clientY>=r.top&&e.clientY<=r.bottom;
+
+  if(inside&&state.ornaments.length<5){
+   const hits=screenRay(tree,e).intersectObjects(tg.children,true);
+   const hit=hits.find(h=>
+    h.point.y>.65&&h.point.y<4.55&&
+    Math.hypot(h.point.x,h.point.z)<2
+   );
+
+   if(hit){
+    const p=hit.point.clone();
+    const dir=new THREE.Vector3(p.x,p.y-2.4,p.z).normalize();
+    p.add(dir.multiplyScalar(.16));
+
+    addOrnament(draggingDecoration,p);
+    state.ornaments.push(draggingDecoration);
+    save();
+    updateTree();
+    toast('Decoration placed! 🎄');
+   }else{
+    toast('Drop the ornament on the tree!');
+   }
+  }
+
+  btn.classList.remove('selected');
+  draggingDecoration=null;
+ });
+
+ btn.addEventListener('pointercancel',()=>{
+  btn.classList.remove('selected');
+  draggingDecoration=null;
+ });
+});
+
+/* -------------------------------------------------------
+   CAKE BAKERY — FOUR ANIMATED STEPS
+------------------------------------------------------- */
+const cake=setup(
+ document.getElementById('cakeCanvas'),
+ '#d5c6b5',
+ {camera:[7,7,10],lookAt:[0,1.5,0]}
+);
+worlds[2]=cake;
+const cg=cake.world;
+
+/* Bakery background */
+box(cg,10,4,.2,mat('#e8d9c8'),0,2.6,-2.7);
+box(cg,9,.4,5,M.wood,0,.45,0);
+box(cg,9,.13,5,mat('#e2c29c'),0,.72,0);
+
+/* Wall shelves and kitchen details */
+box(cg,4,.12,.35,M.wood,1.7,3.55,-2.45);
+for(let i=0;i<5;i++)
+ cylinder(cg,.09,.09,.35,mat(['#b76e56','#e5bd70','#7c9b8a'][i%3]),.4+i*.55,3.8,-2.4);
+box(cg,2.1,.08,.08,M.gold,-.2,2.7,-2.52);
+for(let i=0;i<3;i++)
+ sphere(cg,.045,mat('#fff1c9'),-.9+i*.7,2.7,-2.45);
+
+/* Oven */
+const oven=new THREE.Group();
+oven.position.set(-3,.75,-1.25);
+cg.add(oven);
+box(oven,1.7,1.8,1.2,mat('#46535d'),0,.9,0);
+box(oven,1.38,1.02,.08,mat('#17232c'),0,.95,.62);
+box(oven,1.18,.06,.08,M.gold,0,.42,.68);
+for(let i=0;i<3;i++)
+ cylinder(oven,.07,.07,.06,M.gold,-.45+i*.45,1.65,.66);
+
+const ovenGlow=new THREE.PointLight('#ff8c38',0,4);
+ovenGlow.position.set(0,1,.3);
+oven.add(ovenGlow);
+
+const ovenDoor=new THREE.Group();
+ovenDoor.position.set(0,.43,.72);
+oven.add(ovenDoor);
+box(ovenDoor,1.35,.82,.09,mat('#303d48'),0,.4,0);
+box(ovenDoor,1.12,.55,.025,mat('#192833'),0,.4,.055);
+
+/* Mixing bowl */
+const bowl=new THREE.Group();
+bowl.position.set(-2,1,.65);
+cg.add(bowl);
+const bowlMat=mat('#9eb9c4',.2,.55);
+const bowlMesh=new THREE.Mesh(
+ new THREE.CylinderGeometry(.57,.4,.4,48,1,true),bowlMat
+);
+bowlMesh.position.y=.1;
+bowlMesh.castShadow=true;
+bowl.add(bowlMesh);
+cylinder(bowl,.58,.58,.045,mat('#e5edf0',.18,.55),0,.31,0);
+
+const batter=sphere(bowl,.34,mat('#e5b66f'),0,.34,0);
+batter.scale.set(1,.23,1);
+batter.visible=false;
+
+const spoon=new THREE.Group();
+spoon.position.set(0,.5,0);
+bowl.add(spoon);
+const spoonHandle=cylinder(spoon,.025,.025,.75,mat('#8a6246'),0,.25,0);
+spoonHandle.rotation.z=-.45;
+const spoonHead=sphere(spoon,.085,mat('#b5c0c5',.2,.65),-.16,.55,0);
+spoonHead.scale.set(.65,1.4,.5);
+spoon.visible=false;
+
+/* Cake board */
+cylinder(cg,1.45,1.45,.13,mat('#f4eee3',.3,.15),1.2,.94,.35);
+const boardRim=new THREE.Mesh(new THREE.TorusGeometry(1.4,.025,8,64),M.gold);
+boardRim.rotation.x=Math.PI/2;
+boardRim.position.set(1.2,1.02,.35);
+cg.add(boardRim);
+
+/* Cake layers */
+const cakeGroup=new THREE.Group();
+cakeGroup.position.set(1.2,1.02,.35);
+cg.add(cakeGroup);
+
+cylinder(cakeGroup,1.03,1.08,.55,M.sponge,0,.32,0);
+cylinder(cakeGroup,1.045,1.045,.12,mat('#fff0d8'),0,.64,0);
+cylinder(cakeGroup,.99,1.02,.42,M.sponge,0,.91,0);
+cakeGroup.scale.y=.02;
+
+/* Oven tray */
+const bakingTin=cylinder(cg,.93,.93,.1,mat('#9da8ae',.25,.65),-3,1.1,-.9);
+bakingTin.visible=false;
+
+/* Cream tools */
+cylinder(cg,.22,.19,.36,mat('#f5e6d3'),-1.8,.95,-.15);
+
+const spatula=new THREE.Group();
+spatula.position.set(1.2,2.3,.35);
+cg.add(spatula);
+const handle=cylinder(spatula,.035,.035,.65,mat('#8c6749'),0,.15,0);
+handle.rotation.z=-.4;
+const blade=box(spatula,.16,.38,.035,mat('#d4dadd',.2,.7),-.13,.5,0);
+blade.rotation.z=-.4;
+spatula.visible=false;
+
+/* Frosting */
+const icingMat=mat('#fff0e7',.32);
+const icingTop=new THREE.Mesh(
+ new THREE.CylinderGeometry(1.01,1.01,.13,64),icingMat
+);
+icingTop.position.set(0,1.15,0);
+cakeGroup.add(icingTop);
+icingTop.visible=false;
+
+const icingSide=new THREE.Mesh(
+ new THREE.CylinderGeometry(1.015,1.015,.56,64,1,true),icingMat
+);
+icingSide.position.set(0,.88,0);
+cakeGroup.add(icingSide);
+icingSide.visible=false;
+
+/* Cream pearls */
+const creamDrops=[];
+for(let i=0;i<18;i++){
+ const a=i*Math.PI*2/18;
+ const d=sphere(
+  cakeGroup,.095,mat('#fff6ee'),
+  Math.cos(a)*.91,1.24,Math.sin(a)*.91
+ );
+ d.visible=false;
+ creamDrops.push(d);
+}
+
+const drizzle=new THREE.Mesh(
+ new THREE.TorusGeometry(.78,.025,8,64),mat('#693b32')
+);
+drizzle.rotation.x=Math.PI/2;
+drizzle.position.set(0,1.24,0);
+cakeGroup.add(drizzle);
+drizzle.visible=false;
+
+/* Strawberries */
+const berryPositions=[];
+for(let i=0;i<7;i++){
+ const a=i*Math.PI*2/7;
+ const g=new THREE.Group();
+ g.position.set(Math.cos(a)*.55,1.3,Math.sin(a)*.55);
+ g.scale.setScalar(.001);
+ cakeGroup.add(g);
+
+ const berry=sphere(g,.13,mat('#d83e45',.28),0,0,0);
+ berry.scale.set(.85,1.25,.85);
+
+ for(let j=0;j<5;j++){
+  const leaf=cone(
+   g,.045,.12,mat('#3b8850'),
+   Math.cos(j*1.25)*.08,.13,Math.sin(j*1.25)*.08
+  );
+  leaf.rotation.z=-.5;
+ }
+ berryPositions.push(g);
+}
+
+/* Candle and flame */
+const candleGroup=new THREE.Group();
+cakeGroup.add(candleGroup);
+cylinder(candleGroup,.045,.045,.32,M.gold,0,1.48,0);
+cylinder(candleGroup,.012,.012,.08,M.dark,0,1.68,0);
+const flame=cone(candleGroup,.075,.19,mat('#ffad43'),0,1.82,0);
+const flameLight=new THREE.PointLight('#ff9d3c',0,2);
+flameLight.position.set(0,1.85,0);
+candleGroup.add(flameLight);
+candleGroup.visible=false;
+
+/* Mixing ingredients */
+const ingredients=[];
+for(let i=0;i<6;i++){
+ const ing=sphere(
+  cg,.075,mat(i%2?'#e7d7b6':'#e4b76f'),
+  -2.3+i*.12,2.5,-.2
+ );
+ ing.visible=false;
+ ingredients.push(ing);
+}
+
+const flourCloud=new THREE.Group();
+cg.add(flourCloud);
+for(let i=0;i<18;i++){
+ sphere(
+  flourCloud,.025+Math.random()*.025,mat('#fff4e4'),
+  (Math.random()-.5)*.5,Math.random()*.4,(Math.random()-.5)*.5
+ );
+}
+flourCloud.position.set(-2,1.6,.65);
+flourCloud.visible=false;
+
+/* Cake animation controller */
+let cakeAnimation=null;
+let cakeBusy=false;
+const smooth=t=>t*t*(3-2*t);
+
+function startCakeAnimation(step){
+ if(cakeBusy||step!==state.cakeStep||step>3)return;
+
+ cakeBusy=true;
+ const start=performance.now();
+ const durations=[3200,4200,3000,3000];
+ cakeAnimation={step,start,duration:durations[step]};
+
+ document.querySelectorAll('#cakeTray .item').forEach(b=>{
+  b.style.pointerEvents='none';
+ });
+ toast([
+  'Mixing the batter... 🥣',
+  'Into the oven... 🔥',
+  'Spreading the frosting... 🍥',
+  'Decorating your cake... 🍓'
+ ][step]);
+}
+
+function updateCakeAnimation(now){
+ if(!cakeAnimation)return;
+
+ const {step,start,duration}=cakeAnimation;
+ const p=Math.min(1,(now-start)/duration);
+ const e=smooth(p);
+
+ if(step===0){
+  ingredients.forEach((o,i)=>{
+   const q=Math.max(0,Math.min(1,(p-i*.105)/.32));
+   o.visible=q>0&&q<1;
+   o.position.set(
+    -2+(i%3-.9)*.2,
+    2.5-q*1.05,
+    .65+(Math.floor(i/3)-.5)*.2
+   );
+  });
+
+  batter.visible=p>.15;
+  batter.scale.set(1,.23+e*.18,1);
+  spoon.visible=true;
+  spoon.rotation.y=p*Math.PI*10;
+  spoon.rotation.z=Math.sin(p*28)*.2;
+  flourCloud.visible=p>.05&&p<.7;
+  flourCloud.rotation.y=p*9;
+
+  if(p>.75)batter.material.color.lerp(new THREE.Color('#e9c98e'),.06);
+ }
+
+ if(step===1){
+  bakingTin.visible=true;
+  bakingTin.position.x=-1.2-e*1.65;
+  bakingTin.position.y=1.1+Math.sin(p*12)*.018;
+
+  ovenGlow.intensity=5+Math.sin(p*15)*1.5;
+  ovenDoor.rotation.x=-Math.sin(Math.min(1,p*4)*Math.PI/2)*1.25;
+
+  cakeGroup.scale.y=.02+e*.98;
+  cakeGroup.position.y=1.02;
+
+  if(p>.88){
+   bakingTin.visible=false;
+   ovenDoor.rotation.x=0;
+  }
+ }
+
+ if(step===2){
+  spatula.visible=true;
+  spatula.position.x=1.2+Math.sin(p*Math.PI*5)*.55;
+  spatula.position.y=2.45+Math.sin(p*Math.PI*8)*.08;
+  spatula.rotation.z=Math.sin(p*Math.PI*5)*.25;
+
+  icingTop.visible=p>.12;
+  icingSide.visible=p>.35;
+  icingTop.scale.set(1,Math.min(1,e*1.5),1);
+  icingSide.scale.y=Math.min(1,e*1.5);
+
+  creamDrops.forEach((d,i)=>{
+   d.visible=p>(i/18)*.7;
+  });
+  drizzle.visible=p>.78;
+ }
+
+ if(step===3){
+  berryPositions.forEach((b,i)=>{
+   const q=Math.max(0,Math.min(1,(p-i*.105)/.24));
+   const pop=q<.5?q*2:(1-q)*2;
+   b.scale.setScalar(
+    q>0?Math.max(.001,1+Math.sin(pop*Math.PI)*.22):.001
+   );
+   b.position.y=1.3+(q>0?Math.sin(pop*Math.PI)*.12:0);
+  });
+
+  candleGroup.visible=p>.8;
+  flameLight.intensity=p>.8?1.5+Math.sin(now*.018)*.5:0;
+ }
+
+ if(p>=1){
+  cakeAnimation=null;
+  cakeBusy=false;
+
+  if(step===0){
+   spoon.visible=false;
+   flourCloud.visible=false;
+   ingredients.forEach(o=>o.visible=false);
+  }
+  if(step===1){
+   ovenGlow.intensity=0;
+   ovenDoor.rotation.x=0;
+   bakingTin.visible=false;
+  }
+  if(step===2)spatula.visible=false;
+
+  state.cakeStep=Math.max(state.cakeStep,step+1);
+  save();
+  cakeUpdate();
+
+  document.querySelectorAll('#cakeTray .item').forEach(b=>{
+   b.style.pointerEvents='';
+  });
+
+  toast([
+   'Batter mixed perfectly! 🥣',
+   'Freshly baked! Look at that cake! 🎂',
+   'Cream spread beautifully! 🍥',
+   'Your cake is decorated! 🍓'
+  ][step]);
+ }
+}
+
+function cakeUpdate(){
+ const s=state.cakeStep;
+
+ document.getElementById('cakeHud').textContent=`Step ${s}/4`;
+
+ const messages=[
+  'First, mix the ingredients. Watch the batter come together!',
+  'Batter mixed! Now bake it in the oven.',
+  'Freshly baked! Spread the cream all over your cake.',
+  'Looking delicious! Add the strawberries and candle.',
+  'Your Christmas cake is ready! Look at that masterpiece! 🎂'
+ ];
+
+ document.getElementById('cakeHint').textContent=messages[s];
+ document.getElementById('cakeDone').classList.toggle('hidden',s<4);
+
+ document.querySelectorAll('#cakeTray .item').forEach(b=>{
+  const i=['mix','bake','cream','berries'].indexOf(b.dataset.type);
+  b.classList.toggle('used',i<s);
+ });
+
+ /* Restore saved cake progress after a refresh */
+ if(!cakeAnimation){
+  batter.visible=s>=1;
+  cakeGroup.scale.y=s>=2?1:.02;
+  bakingTin.visible=false;
+  icingTop.visible=s>=3;
+  icingSide.visible=s>=3;
+  creamDrops.forEach(d=>d.visible=s>=3);
+  drizzle.visible=s>=3;
+  berryPositions.forEach(b=>b.scale.setScalar(s>=4?1:.001));
+  candleGroup.visible=s>=4;
+  flameLight.intensity=s>=4?1.5:0;
+ }
+}
+cakeUpdate();
+
+document.querySelectorAll('#cakeTray .item').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  if(cakeBusy)return;
+
+  const type=btn.dataset.type;
+  const step=state.cakeStep;
+  const expected=['mix','bake','cream','berries'];
+
+  if(type!==expected[step]){
+   toast('Follow the next baking step!');
+   return;
+  }
+  startCakeAnimation(step);
+ });
+});
+
+/* -------------------------------------------------------
+   MAIN RENDER LOOP
+------------------------------------------------------- */
+function animate(){
+ requestAnimationFrame(animate);
+ const now=performance.now();
+ const t=now*.001;
+
+ /* Tree topper movement */
+ treeStar.rotation.y=t;
+ treeStar.rotation.z=Math.PI/4+Math.sin(t*1.5)*.12;
+ starGlow.intensity=1.4+Math.sin(t*2)*.3;
+
+ /* Tree light twinkle */
+ treeLights.forEach((b,i)=>{
+  b.material.emissiveIntensity=.35+(.5+.5*Math.sin(t*3+i))*1.25;
+ });
+
+ /* Fireplace animation */
+ fireFlames.forEach((f,i)=>{
+  f.scale.y=.8+.25*Math.sin(t*9+i*1.7);
+  f.rotation.z=Math.sin(t*7+i)*.12;
+ });
+ fireLight.intensity=2.3+Math.sin(t*10)*.45;
+
+ /* Window snowfall drift */
+ windowSnow.forEach((f,i)=>{
+  f.position.y-=.002+(i%4)*.0007;
+  f.position.x+=Math.sin(t+i)*.0008;
+  if(f.position.y<2.6)f.position.y=4.7;
+ });
+
+ /* Room fairy lights */
+ roomLights.forEach((b,i)=>{
+  b.material.emissive=new THREE.Color('#ffd27a');
+  b.material.emissiveIntensity=.4+Math.sin(t*3+i)*.5;
+ });
+
+ /* Cake animation */
+ if(cakeAnimation)updateCakeAnimation(now);
+
+ if(candleGroup.visible){
+  flame.scale.set(
+   1+.1*Math.sin(t*17),
+   1+.2*Math.sin(t*20),
+   1
+  );
+  flame.rotation.z=Math.sin(t*13)*.12;
+ }
+
+ worlds.forEach(w=>w.render());
+}
+animate();
+
+window.addEventListener('resize',()=>{
+ worlds.forEach(w=>w.resize());
+});
+
+/* -------------------------------------------------------
+   PAGE SNOW
+------------------------------------------------------- */
+function snow(){
+ const el=document.getElementById('snow');
+ for(let i=0;i<35;i++){
+  const f=document.createElement('i');
+  f.style.left=Math.random()*100+'%';
+  f.style.width=f.style.height=(2+Math.random()*4)+'px';
+  f.style.animationDuration=(6+Math.random()*8)+'s';
+  f.style.animationDelay=(-Math.random()*12)+'s';
+  el.appendChild(f);
+ }
+}
+snow();
+
+/* -------------------------------------------------------
+   INITIAL STATE
+------------------------------------------------------- */
+progress();
+refreshRoom();
+updateTree();
+cakeUpdate();
+
+if(state.completed.every(Boolean)){
+ document.getElementById('completeGame').classList.remove('hidden');
+ if(!state.partyPopupSeen){
+  setTimeout(window.showPartyPopupOnce,700);
+ }
+}else{
+ const firstIncomplete=state.completed.findIndex(v=>!v);
+ openGame(firstIncomplete<0?0:firstIncomplete);
+}
+</script>
+</body>
+</html>

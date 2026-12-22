@@ -1,0 +1,1265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101018">
+<title>Our First Christmas | Party Night</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+html,body{
+margin:0;width:100%;height:100%;
+overflow:hidden;background:#101018;color:white;
+font-family:'DM Sans',sans-serif;
+touch-action:pan-y;
+}
+
+#world{position:fixed;inset:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+
+#overlay{
+position:fixed;inset:0;z-index:1;pointer-events:none;
+background:
+linear-gradient(180deg,#080b1670 0%,transparent 23%,transparent 65%,#080b16b8 100%),
+radial-gradient(ellipse at center,transparent 45%,#080b1640 100%);
+}
+
+header{
+position:absolute;top:0;left:0;right:0;
+padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
+display:flex;justify-content:space-between;align-items:center;
+z-index:4;pointer-events:none;
+}
+
+.logo{font-size:9px;letter-spacing:2.8px;color:#f2d8a4;font-weight:700}
+.progress{
+background:#ffffff16;border:1px solid #ffffff25;
+padding:8px 12px;border-radius:30px;font-size:10px;
+backdrop-filter:blur(15px);
+}
+
+#instruction{
+position:absolute;top:66px;left:0;right:0;
+text-align:center;color:#f6e5c8;font-size:10px;
+letter-spacing:.5px;z-index:3;pointer-events:none;
+}
+
+#sound{
+position:absolute;top:103px;left:15px;z-index:4;
+background:#171923b8;color:#f5dfb9;
+border:1px solid #ffffff25;border-radius:25px;
+padding:9px 12px;font-size:10px;
+backdrop-filter:blur(15px);
+}
+
+#music{
+position:absolute;top:110px;right:16px;
+z-index:3;font-size:9px;color:#e7c997;
+letter-spacing:1.5px;pointer-events:none;
+}
+
+#bottom{
+position:absolute;bottom:0;left:0;right:0;
+z-index:5;padding:24px 13px calc(14px + env(safe-area-inset-bottom));
+background:linear-gradient(transparent,#090c17ed 18%,#090c17f5 100%);
+}
+
+#objectTitle{
+text-align:center;font-size:11px;color:#f3d7a6;
+margin-bottom:5px;letter-spacing:1.5px;font-weight:700;
+}
+
+#subTitle{
+text-align:center;color:#ffffff9c;font-size:9px;
+margin-bottom:12px;
+}
+
+.treatScroller{
+display:flex;gap:8px;overflow-x:auto;
+padding:2px 2px 10px;
+scrollbar-width:none;
+-webkit-overflow-scrolling:touch;
+}
+.treatScroller::-webkit-scrollbar{display:none}
+
+.action{
+flex:0 0 76px;height:65px;
+border-radius:16px;border:1px solid #ffffff22;
+color:#fff;background:#ffffff0e;
+backdrop-filter:blur(15px);
+font-size:10px;font-weight:700;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:4px;
+transition:.2s;
+}
+.action span{font-size:21px}
+.action.active{
+background:linear-gradient(145deg,#bd8249,#e7bd7c);
+color:#28190f;border-color:#f6d8a0;
+box-shadow:0 5px 20px #d6a05a30;
+}
+.action.done{border-color:#72b58a;color:#a5e2b5}
+.action:active{transform:scale(.94)}
+
+#progressLine{
+height:3px;border-radius:10px;
+background:#ffffff20;overflow:hidden;margin:1px 3px 12px;
+}
+#progressFill{
+height:100%;width:0%;
+background:linear-gradient(90deg,#b77c43,#f4d79f);
+transition:width .5s;
+}
+
+#continueBtn{
+display:block;width:100%;max-width:290px;
+margin:0 auto;padding:14px;
+border:1px solid #e6bd80;border-radius:30px;
+background:linear-gradient(120deg,#e6b875,#fff0c8);
+color:#27170f;font-size:11px;font-weight:800;
+letter-spacing:1px;cursor:pointer;
+transition:.3s;
+}
+#continueBtn:disabled{opacity:.38;filter:grayscale(1)}
+#continueBtn.unlocked{
+opacity:1;filter:none;
+animation:unlockGlow 1.5s infinite alternate;
+}
+@keyframes unlockGlow{
+from{box-shadow:0 0 10px #e6b87530}
+to{box-shadow:0 0 28px #e6b875a8}
+}
+
+#toast{
+position:absolute;bottom:205px;left:50%;
+transform:translate(-50%,12px);
+opacity:0;transition:.3s;
+background:#191a25ee;border:1px solid #ffffff25;
+padding:11px 17px;border-radius:30px;
+font-size:11px;white-space:nowrap;
+z-index:8;pointer-events:none;
+backdrop-filter:blur(15px);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+#intro{
+position:fixed;inset:0;z-index:20;
+display:flex;align-items:center;justify-content:center;
+padding:20px;
+background:radial-gradient(ellipse at 50% 35%,#75434e 0%,#30202f 42%,#080c18 100%);
+transition:.8s;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.introCard{
+width:100%;max-width:380px;text-align:center;
+padding:35px 23px 30px;border-radius:28px;
+background:#ffffff0b;border:1px solid #ffffff30;
+backdrop-filter:blur(25px);
+box-shadow:0 25px 80px #0009;
+}
+.introCard .small{font-size:9px;letter-spacing:4px;color:#e9c68e}
+.introCard h1{
+font:700 46px 'Playfair Display';
+color:#f6d8a0;margin:19px 0 10px;
+}
+.introCard p{
+font-size:12px;line-height:1.9;color:#e8dce0;
+margin:0 0 23px;
+}
+#enter{
+background:linear-gradient(120deg,#e6b875,#fff0c8);
+color:#27170f;border:0;border-radius:40px;
+padding:15px 28px;font-weight:800;font-size:11px;
+letter-spacing:1px;
+}
+
+#completion{
+position:fixed;inset:0;z-index:15;
+display:flex;align-items:center;justify-content:center;
+background:#090c17b8;backdrop-filter:blur(12px);
+opacity:0;visibility:hidden;transition:.5s;padding:22px;
+}
+#completion.show{opacity:1;visibility:visible}
+.completionCard{
+width:100%;max-width:340px;text-align:center;
+padding:30px 22px;border-radius:25px;
+background:linear-gradient(145deg,#30232c,#151b27);
+border:1px solid #e5c18b66;
+box-shadow:0 25px 70px #0009;
+}
+.completionCard .emoji{font-size:44px}
+.completionCard h2{
+font:700 30px 'Playfair Display';
+color:#f4d39e;margin:12px 0 8px;
+}
+.completionCard p{font-size:12px;line-height:1.8;color:#e4d9d5}
+#closeCompletion{
+margin-top:12px;padding:13px 22px;border:0;
+border-radius:30px;background:#e8c48d;
+color:#27170f;font-weight:800;font-size:11px;
+}
+
+@media(min-width:700px){
+#world{max-width:520px;left:50%;transform:translateX(-50%)}
+header,#bottom{max-width:520px;left:50%;right:auto;width:100%;transform:translateX(-50%)}
+#instruction{max-width:520px;left:50%;transform:translateX(-50%)}
+#sound{left:calc(50% - 245px)}
+#music{right:calc(50% - 245px)}
+}
+@media(max-height:650px){
+#bottom{padding-top:12px}
+.action{height:55px}
+.action span{font-size:18px}
+#toast{bottom:170px}
+#instruction{top:58px}
+#sound,#music{top:88px}
+}
+</style>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+ }
+}
+</script>
+</head>
+
+<body>
+<div id="world"></div>
+<div id="overlay"></div>
+
+<header>
+ <div class="logo">OUR FIRST CHRISTMAS</div>
+ <div class="progress" id="progress">PARTY NIGHT ✨</div>
+</header>
+
+<div id="instruction">A little celebration, just for us ❤️</div>
+<button id="sound">♫ SOUND ON</button>
+<div id="music">CHRISTMAS NIGHT</div>
+
+<div id="bottom">
+ <div id="objectTitle">CHOOSE YOUR TREATS</div>
+ <div id="subTitle">Tap a treat below or touch it in the room</div>
+
+ <div class="treatScroller">
+  <button class="action active" data-treat="cake"><span>🎂</span>Cake</button>
+  <button class="action" data-treat="drink"><span>🥤</span>Drink</button>
+  <button class="action" data-treat="pizza"><span>🍕</span>Pizza</button>
+  <button class="action" data-treat="donut"><span>🍩</span>Donut</button>
+  <button class="action" data-treat="cupcake"><span>🧁</span>Cupcake</button>
+  <button class="action" data-treat="cookie"><span>🍪</span>Cookie</button>
+  <button class="action" data-treat="icecream"><span>🍦</span>Ice cream</button>
+ </div>
+
+ <div id="progressLine"><div id="progressFill"></div></div>
+ <button id="continueBtn" disabled>🔒 ENJOY ALL THE TREATS FIRST</button>
+</div>
+
+<div id="toast"></div>
+
+<div id="intro">
+ <div class="introCard">
+  <div class="small">DECEMBER · OUR LITTLE WORLD</div>
+  <h1>Party Time!</h1>
+  <p>
+   The lights are glowing, the treats are ready
+   and there's a little celebration waiting inside.
+   Come on in! 🎄
+  </p>
+  <button id="enter">ENTER OUR PARTY ✨</button>
+ </div>
+</div>
+
+<div id="completion">
+ <div class="completionCard">
+  <div class="emoji">🎉🎄</div>
+  <h2>What a Party!</h2>
+  <p>All the treats are gone and the celebration is complete. There's one last little surprise waiting...</p>
+  <button id="closeCompletion">LET'S SEE ✨</button>
+ </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const $=id=>document.getElementById(id);
+const isMobile=innerWidth<700;
+
+// -------------------------------------
+// STATE
+// -------------------------------------
+const required={
+ cake:5,
+ drink:5,
+ pizza:8,
+ donut:1,
+ cupcake:1,
+ cookie:1,
+ icecream:1
+};
+
+const counts={
+ cake:0,drink:0,pizza:0,
+ donut:0,cupcake:0,cookie:0,icecream:0
+};
+
+let cakeCut=false;
+let partyDone=false;
+let selected='cake';
+let celebration=false;
+let audio=null;
+let musicEnabled=true;
+let musicTimer=null;
+let entered=false;
+
+// -------------------------------------
+// THREE SETUP
+// -------------------------------------
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x11131b);
+scene.fog=new THREE.Fog(0x11131b,17,32);
+
+const camera=new THREE.PerspectiveCamera(
+ 43,innerWidth/innerHeight,.1,70
+);
+camera.position.set(0,6.1,13.5);
+camera.lookAt(0,1.8,-1.1);
+
+const renderer=new THREE.WebGLRenderer({
+ antialias:!isMobile,
+ alpha:false,
+ powerPreference:'high-performance'
+});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.25:1.7));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.2;
+$('world').appendChild(renderer.domElement);
+
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+pmrem.dispose();
+
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+
+const bloom=new UnrealBloomPass(
+ new THREE.Vector2(innerWidth,innerHeight),
+ isMobile?.22:.38,.45,.86
+);
+composer.addPass(bloom);
+
+// -------------------------------------
+// MATERIALS + PROCEDURAL TEXTURES
+// -------------------------------------
+function material(color,roughness=.7,metalness=0,extra={}){
+ return new THREE.MeshStandardMaterial({
+  color,roughness,metalness,...extra
+ });
+}
+
+function makeTexture(base,lines,repeatX=1,repeatY=1){
+ const c=document.createElement('canvas');
+ c.width=512;c.height=512;
+ const ctx=c.getContext('2d');
+ ctx.fillStyle=base;
+ ctx.fillRect(0,0,512,512);
+
+ for(let i=0;i<2600;i++){
+  ctx.globalAlpha=Math.random()*.13;
+  ctx.fillStyle=lines[Math.floor(Math.random()*lines.length)];
+  ctx.fillRect(Math.random()*512,Math.random()*512,
+   Math.random()*2+1,Math.random()*2+1);
+ }
+ ctx.globalAlpha=1;
+
+ const t=new THREE.CanvasTexture(c);
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ t.repeat.set(repeatX,repeatY);
+ t.colorSpace=THREE.SRGBColorSpace;
+ return t;
+}
+
+const woodTexture=makeTexture('#79543c',['#b1845b','#30231e','#d0a078'],3,3);
+const wood= new THREE.MeshStandardMaterial({
+ map:woodTexture,roughness:.67
+});
+
+const wallMat=material(0x292d3b,.9);
+const darkWood=material(0x36251e,.8);
+const gold=material(0xd5ad6b,.25,.65);
+const cream=material(0xf1e6d6,.55);
+const green=material(0x174c37,.9);
+const red=material(0xa32d43,.6);
+
+const fabricTexture=makeTexture('#5c3039',['#b27679','#34202b','#e0a2a0']);
+const fabric=new THREE.MeshStandardMaterial({
+ map:fabricTexture,roughness:.95
+});
+const rugTexture=makeTexture('#743b48',['#c58b7e','#4b2734','#e0b7a2'],2,2);
+const rugMat=new THREE.MeshStandardMaterial({
+ map:rugTexture,roughness:1
+});
+
+const frostingPink=material(0xf2bfc7,.32);
+const frostingWhite=material(0xffe9dc,.28);
+const chocolate=material(0x4d241d,.28);
+const strawberry=material(0xc9324a,.25);
+const dough=material(0xdca45c,.65);
+const icing=material(0xffc7cf,.3);
+
+// -------------------------------------
+// HELPERS
+// -------------------------------------
+function addBox(w,h,d,mat,x,y,z,parent=scene){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+
+function addBall(r,mat,x,y,z,parent=scene){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),mat);
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+
+function addCylinder(rt,rb,h,mat,x,y,z,parent=scene,segments=32){
+ const m=new THREE.Mesh(
+  new THREE.CylinderGeometry(rt,rb,h,segments),mat
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+
+function makeGroup(x,y,z){
+ const g=new THREE.Group();
+ g.position.set(x,y,z);
+ scene.add(g);
+ return g;
+}
+
+// -------------------------------------
+// LIGHTING
+// -------------------------------------
+scene.add(new THREE.HemisphereLight(0xcbdcff,0x38231d,1.4));
+
+const keyLight=new THREE.DirectionalLight(0xffd9ae,2.5);
+keyLight.position.set(-4,9,7);
+keyLight.castShadow=true;
+keyLight.shadow.mapSize.set(isMobile?1024:1536, isMobile?1024:1536);
+keyLight.shadow.camera.left=-10;
+keyLight.shadow.camera.right=10;
+keyLight.shadow.camera.top=10;
+keyLight.shadow.camera.bottom=-10;
+scene.add(keyLight);
+
+function pointLight(color,intensity,distance,x,y,z){
+ const l=new THREE.PointLight(color,intensity,distance,2);
+ l.position.set(x,y,z);
+ scene.add(l);
+ return l;
+}
+
+pointLight(0xffbd78,32,12,-4,3,1);
+pointLight(0xffa66a,25,10,4,3,-4);
+pointLight(0xffcf85,17,8,-5,3,-4);
+const fireplaceLight=pointLight(0xff6a35,8,5,4,1,-6);
+
+// -------------------------------------
+// ROOM
+// -------------------------------------
+addBox(17,.2,15,wood,0,-.12,0);
+addBox(17,7,.25,wallMat,0,3.4,-7.3);
+addBox(.25,7,15,wallMat,-8.5,3.4,0);
+addBox(.25,7,15,wallMat,8.5,3.4,0);
+addBox(17,.2,15,darkWood,0,7,0);
+
+// Wall panels
+for(let x=-7.5;x<=7.5;x+=2.5){
+ addBox(.045,5.4,.06,gold,x,3.5,-7.12);
+}
+addBox(17,.05,.06,gold,0,6.1,-7.12);
+addBox(17,.05,.06,gold,0,1,-7.12);
+
+// Rug
+addBox(8,.07,5,rugMat,0,.02,1.1);
+
+// Sofa
+addBox(5.5,.4,1.35,darkWood,0,.43,-4.1);
+addBox(5.4,.95,.48,fabric,0,1.05,-4.5);
+addBox(5.4,.45,.48,fabric,0,.65,-3.55);
+
+for(const x of [-2.3,-1.1,.1,1.3,2.3]){
+ const cushion=addBox(.9,.63,.34,material(0x9a6267,.95),x,1.25,-4.03);
+ cushion.rotation.z=-.05;
+}
+
+// Sofa arms
+addBox(.45,.9,1.35,darkWood,-2.75,.8,-4.05);
+addBox(.45,.9,1.35,darkWood,2.75,.8,-4.05);
+
+// Side tables
+for(const x of [-6.3,6.3]){
+ addCylinder(.62,.62,.14,darkWood,x,.78,-3.2);
+ addCylinder(.07,.07,.75,darkWood,x,.39,-3.2);
+ addBall(.08,gold,x,.91,-3.2);
+}
+
+// Fireplace
+addBox(2.6,2.2,.35,darkWood,4.7,1.2,-7.0);
+addBox(1.8,1.45,.12,material(0x17151a),4.7,1.1,-6.78);
+addBox(2.9,.18,.55,gold,4.7,2.35,-6.9);
+addBox(2.7,.14,.5,darkWood,4.7,.12,-6.8);
+
+const fireGroup=new THREE.Group();
+fireGroup.position.set(4.7,.5,-6.55);
+scene.add(fireGroup);
+
+for(let i=0;i<7;i++){
+ const flame=addBall(.15,material(0xff742e,.3,0,{
+  emissive:0xff3d0a,emissiveIntensity:1.4
+ }), (Math.random()-.5)*.8,Math.random()*.65,0,fireGroup);
+ flame.scale.set(.65,1.9,.65);
+ flame.userData.phase=Math.random()*6;
+}
+
+// -------------------------------------
+// CHRISTMAS TREE
+// -------------------------------------
+const tree=makeGroup(-5.3,0,-4.7);
+addCylinder(.34,.4,.5,darkWood,0,.25,0,tree);
+
+for(let i=0;i<6;i++){
+ const cone=new THREE.Mesh(
+  new THREE.ConeGeometry(1.35-i*.16,1.45,36),
+  material(i%2?0x174a35:0x205b40,.95)
+ );
+ cone.position.y=.9+i*.73;
+ cone.castShadow=true;
+ cone.receiveShadow=true;
+ tree.add(cone);
+}
+
+addCylinder(.055,.055,.3,gold,0,5.1,0,tree);
+addBall(.17,gold,0,5.35,0,tree);
+
+const baubles=[
+ material(0xb92d43,.2,.35),
+ material(0xe6bd75,.2,.6),
+ material(0xf4e6dc,.2,.25)
+];
+
+for(let i=0;i<55;i++){
+ const y=.5+Math.random()*4.2;
+ const a=Math.random()*Math.PI*2;
+ const r=Math.max(.22,1.22-y*.19);
+ const b=addBall(.06+Math.random()*.035,baubles[i%3],
+  Math.cos(a)*r,y,Math.sin(a)*r,tree);
+}
+
+const treeLights=[];
+for(let i=0;i<55;i++){
+ const t=i/54;
+ const y=.35+t*4.6;
+ const a=t*Math.PI*10;
+ const r=1.18-t*.83;
+ const light=addBall(.04,material(0xffd28b,.2),Math.cos(a)*r,y,Math.sin(a)*r,tree);
+ light.material.emissive=new THREE.Color(0xffa52c);
+ treeLights.push(light);
+}
+
+// Garland
+const garlandPoints=[];
+for(let i=0;i<=70;i++){
+ const x=-7.5+i*15/70;
+ garlandPoints.push(new THREE.Vector3(
+  x,5.9-Math.sin(i/70*Math.PI*2)*.65,-7.08
+ ));
+}
+const garland=new THREE.Mesh(
+ new THREE.TubeGeometry(
+  new THREE.CatmullRomCurve3(garlandPoints),100,.055,8,false
+ ),green
+);
+scene.add(garland);
+
+for(let i=0;i<23;i++){
+ const x=-7.3+i*.66;
+ const y=5.9-Math.sin(i/22*Math.PI*2)*.65;
+ addBall(.07,baubles[i%3],x,y,-7.02);
+}
+
+// -------------------------------------
+// PARTY TABLE
+// -------------------------------------
+const table=makeGroup(0,.0,.15);
+
+for(const x of [-3.25,3.25]){
+ for(const z of [-1.25,1.25]){
+  addBox(.15,.9,.15,darkWood,x,.43,z,table);
+ }
+}
+addBox(7,.18,3.0,wood,0,.9,0,table);
+addBox(6.9,.055,2.9,gold,0,1.015,0,table);
+
+// Table cloth edge
+addBox(6.95,.12,.08,material(0x8b3346),0,.82,1.45,table);
+addBox(6.95,.12,.08,material(0x8b3346),0,.82,-1.45,table);
+
+// -------------------------------------
+// CAKE
+// -------------------------------------
+const cake=makeGroup(-2.3,1.05,.0);
+cake.userData.treat='cake';
+
+addCylinder(.72,.72,.12,gold,0,.05,0,cake);
+addCylinder(.62,.62,.48,frostingPink,0,.34,0,cake);
+addCylinder(.64,.64,.09,frostingWhite,0,.62,0,cake);
+addCylinder(.65,.65,.08,icing,0,.7,0,cake);
+
+for(let i=0;i<14;i++){
+ const a=i*Math.PI*2/14;
+ addBall(.06,frostingWhite,Math.cos(a)*.54,.76,Math.sin(a)*.54,cake);
+}
+for(let i=0;i<5;i++){
+ const a=i*Math.PI*2/5;
+ const berry=addBall(.075,strawberry,Math.cos(a)*.29,.79,Math.sin(a)*.29,cake);
+ berry.scale.set(.8,1.3,.8);
+}
+
+// Cake candles
+const flames=[];
+for(let i=0;i<3;i++){
+ const x=-.23+i*.23;
+ addCylinder(.025,.025,.22,cream,x,.91,0,cake);
+ const f=addBall(.045,material(0xffc25c,.2,0,{
+  emissive:0xff8b28,emissiveIntensity:1
+ }),x,1.05,0,cake);
+ flames.push(f);
+}
+
+// -------------------------------------
+// PIZZA
+// -------------------------------------
+const pizza=makeGroup(0,1.05,0);
+pizza.userData.treat='pizza';
+
+addCylinder(.78,.78,.09,darkWood,0,.05,0,pizza);
+const pizzaSlices=[];
+
+for(let i=0;i<8;i++){
+ const g=new THREE.Group();
+ g.rotation.y=i*Math.PI/4;
+ g.position.y=.1;
+ pizza.add(g);
+
+ const shape=new THREE.Shape();
+ shape.moveTo(0,0);
+ shape.lineTo(.73*Math.cos(-Math.PI/8),.73*Math.sin(-Math.PI/8));
+ shape.absarc(0,0,.73,-Math.PI/8,Math.PI/8,false);
+ shape.lineTo(0,0);
+
+ const geo=new THREE.ExtrudeGeometry(shape,{
+  depth:.12,bevelEnabled:true,bevelSegments:2,
+  bevelSize:.025,bevelThickness:.02
+ });
+ const mesh=new THREE.Mesh(geo,material(0xe3b45d,.6));
+ mesh.rotation.x=-Math.PI/2;
+ mesh.castShadow=true;
+ g.add(mesh);
+
+ for(let k=0;k<3;k++){
+  const a=-.22+k*.2;
+  addBall(.07,strawberry,Math.cos(a)*.38,.14,Math.sin(a)*.38,g);
+ }
+ pizzaSlices.push(g);
+}
+
+// -------------------------------------
+// DRINK WITH VISIBLE LIQUID LEVEL
+// -------------------------------------
+const drink=makeGroup(2.25,1.05,0);
+drink.userData.treat='drink';
+
+const glassMat=new THREE.MeshPhysicalMaterial({
+ color:0xe0f4ff,roughness:.08,metalness:0,
+ transparent:true,opacity:.34,transmission:.75,
+ thickness:.3,side:THREE.DoubleSide
+});
+
+const glass=new THREE.Mesh(
+ new THREE.CylinderGeometry(.19,.23,.55,40,1,true),glassMat
+);
+glass.position.y=.31;
+glass.castShadow=true;
+drink.add(glass);
+
+const liquid=addCylinder(.185,.21,.43,material(0x8e3429,.18,0,{
+ emissive:0x35100b,emissiveIntensity:.12
+}),0,.27,0,drink);
+
+const liquidTop=addCylinder(.185,.185,.025,material(0xb64a3b,.2),0,.49,0,drink);
+
+const rim=new THREE.Mesh(
+ new THREE.TorusGeometry(.19,.018,10,40),
+ cream
+);
+rim.rotation.x=Math.PI/2;
+rim.position.y=.59;
+drink.add(rim);
+
+const straw=addCylinder(.018,.018,.42,red,.07,.72,0,drink);
+straw.rotation.z=-.15;
+
+for(let i=0;i<3;i++){
+ const ice=addBox(.075,.075,.075,cream,
+  (Math.random()-.5)*.17,.34,(Math.random()-.5)*.12,drink);
+ ice.rotation.set(Math.random(),Math.random(),Math.random());
+}
+
+// -------------------------------------
+// DONUT
+// -------------------------------------
+const donut=makeGroup(-2.25,1.05,1.0);
+donut.userData.treat='donut';
+
+const donutBase=new THREE.Mesh(
+ new THREE.TorusGeometry(.37,.17,20,48),
+ dough
+);
+donutBase.rotation.x=Math.PI/2;
+donutBase.position.y=.18;
+donutBase.castShadow=true;
+donut.add(donutBase);
+
+const donutIcing=new THREE.Mesh(
+ new THREE.TorusGeometry(.37,.18,20,48),
+ icing
+);
+donutIcing.rotation.x=Math.PI/2;
+donutIcing.position.y=.25;
+donut.add(donutIcing);
+
+for(let i=0;i<13;i++){
+ const a=Math.random()*Math.PI*2;
+ const r=.28+Math.random()*.12;
+ addBall(.025,baubles[i%3],Math.cos(a)*r,.4,Math.sin(a)*r,donut);
+}
+
+// -------------------------------------
+// CUPCAKE
+// -------------------------------------
+const cupcake=makeGroup(-.75,1.05,1.0);
+cupcake.userData.treat='cupcake';
+
+addCylinder(.28,.23,.42,material(0xb56c42,.8),0,.23,0,cupcake);
+const wrapper=addCylinder(.29,.22,.36,material(0xd49c68,.65),0,.23,0,cupcake);
+wrapper.material.wireframe=false;
+
+const creamTop=new THREE.Mesh(
+ new THREE.SphereGeometry(.3,24,20),
+ frostingPink
+);
+creamTop.position.y=.55;
+creamTop.scale.set(1,1.15,1);
+creamTop.castShadow=true;
+cupcake.add(creamTop);
+
+addBall(.075,strawberry,0,.88,0,cupcake);
+
+// -------------------------------------
+// COOKIE
+// -------------------------------------
+const cookie=makeGroup(.75,1.05,1.0);
+cookie.userData.treat='cookie';
+
+addCylinder(.38,.38,.14,dough,0,.15,0,cookie);
+addCylinder(.35,.35,.035,material(0xc78a4b,.8),0,.24,0,cookie);
+
+for(let i=0;i<9;i++){
+ const a=i*2.4;
+ const r=.08+(i%3)*.09;
+ addBall(.045,chocolate,Math.cos(a)*r,.27,Math.sin(a)*r,cookie);
+}
+
+// -------------------------------------
+// ICE CREAM
+// -------------------------------------
+const icecream=makeGroup(2.25,1.05,1.0);
+icecream.userData.treat='icecream';
+
+const cone=new THREE.Mesh(
+ new THREE.ConeGeometry(.27,.78,32),
+ material(0xc58a4e,.75)
+);
+cone.position.y=.4;
+cone.castShadow=true;
+icecream.add(cone);
+
+const scoop=addBall(.28,material(0xf3c4d0,.4),0,.88,0,icecream);
+scoop.scale.set(1,1.05,1);
+addBall(.07,strawberry,0,1.15,.03,icecream);
+
+// -------------------------------------
+// PRESENTS
+// -------------------------------------
+for(let i=0;i<5;i++){
+ const x=-6.5+(i%2)*.8;
+ const z=-2.3+Math.floor(i/2)*.65;
+ const boxMat=material([0x963044,0x1b6748,0xc99c4c][i%3],.45);
+ addBox(.5,.5,.5,boxMat,x,.25,z);
+ addBox(.075,.51,.51,gold,x,.25,z);
+ addBox(.51,.075,.51,gold,x,.25,z);
+ addBall(.1,gold,x,.55,z);
+}
+
+// -------------------------------------
+// BALLOONS
+// -------------------------------------
+const balloons=[];
+for(let i=0;i<8;i++){
+ const b=addBall(.23,baubles[i%3],
+  -6.5+Math.random()*13,3+Math.random()*2,
+  -1+Math.random()*2);
+ balloons.push(b);
+}
+
+// -------------------------------------
+// SMALL DECORATIVE LIGHTS
+// -------------------------------------
+const fairyLights=[];
+for(let i=0;i<24;i++){
+ const x=-7+i*.6;
+ const y=5.25+Math.sin(i*.3)*.18;
+ const b=addBall(.045,material(0xffd28b,.2,0,{
+  emissive:0xffa52c,emissiveIntensity:.8
+ }),x,y,-7.02);
+ fairyLights.push(b);
+}
+
+// -------------------------------------
+// CONFETTI
+// -------------------------------------
+const confetti=[];
+const confColors=[0xf5d48e,0xd34a5e,0x53a47a,0xffffff];
+
+for(let i=0;i<(isMobile?65:110);i++){
+ const m=new THREE.Mesh(
+  new THREE.PlaneGeometry(.07,.12),
+  new THREE.MeshBasicMaterial({
+   color:confColors[i%4],side:THREE.DoubleSide
+  })
+ );
+ m.position.set(
+  (Math.random()-.5)*13,
+  2+Math.random()*6,
+  (Math.random()-.5)*8
+ );
+ m.visible=false;
+ scene.add(m);
+ confetti.push(m);
+}
+
+function startConfetti(){
+ celebration=true;
+ confetti.forEach(c=>{
+  c.visible=true;
+  c.position.y=2+Math.random()*6;
+  c.position.x=(Math.random()-.5)*12;
+  c.userData.speed=.018+Math.random()*.035;
+ });
+}
+
+// -------------------------------------
+// TOAST
+// -------------------------------------
+function message(text){
+ const el=$('toast');
+ el.textContent=text;
+ el.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove('show'),1900);
+}
+
+// -------------------------------------
+// PROGRESS
+// -------------------------------------
+function totalDone(){
+ return Object.keys(required).reduce((sum,key)=>sum+counts[key],0);
+}
+const totalRequired=Object.values(required).reduce((a,b)=>a+b,0);
+
+function updateProgress(){
+ const done=totalDone();
+ $('progressFill').style.width=(done/totalRequired*100)+'%';
+ $('progress').textContent=done+'/'+totalRequired+' TREATS';
+
+ document.querySelectorAll('.action').forEach(btn=>{
+  const key=btn.dataset.treat;
+  btn.classList.toggle('done',counts[key]>=required[key]);
+ });
+}
+
+function checkCompletion(){
+ updateProgress();
+
+ if(totalDone()>=totalRequired&&!partyDone){
+  partyDone=true;
+  $('continueBtn').disabled=false;
+  $('continueBtn').textContent='CONTINUE TO OUR ENDING ✨';
+  $('continueBtn').classList.add('unlocked');
+  $('progress').textContent='PARTY COMPLETED ❤️';
+  message('Everything was delicious! Party complete! 🎉');
+  startConfetti();
+  setTimeout(()=>$('completion').classList.add('show'),900);
+ }
+}
+
+// -------------------------------------
+// TREAT SELECTION
+// -------------------------------------
+function selectTreat(key){
+ selected=key;
+ const labels={
+  cake:'🎂 CAKE TIME',
+  drink:'🥤 DRINK TIME',
+  pizza:'🍕 PIZZA TIME',
+  donut:'🍩 DONUT TIME',
+  cupcake:'🧁 CUPCAKE TIME',
+  cookie:'🍪 COOKIE TIME',
+  icecream:'🍦 ICE CREAM TIME'
+ };
+
+ $('objectTitle').textContent=labels[key];
+
+ document.querySelectorAll('.action').forEach(btn=>{
+  btn.classList.toggle('active',btn.dataset.treat===key);
+ });
+
+ const names={
+  cake:'Tap the cake to cut a slice, then enjoy it.',
+  drink:'Tap your drink or lift it up to take a sip.',
+  pizza:'Tap the pizza to enjoy each slice.',
+  donut:'A sweet little donut!',
+  cupcake:'A cupcake made for the celebration!',
+  cookie:'Freshly baked chocolate chip cookie!',
+  icecream:'A little ice cream to cool things down!'
+ };
+ $('subTitle').textContent=names[key];
+}
+
+document.querySelectorAll('.action').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const key=btn.dataset.treat;
+  selectTreat(key);
+  interact(key);
+ });
+});
+
+// -------------------------------------
+// ANIMATED CONSUMPTION
+// -------------------------------------
+function popAway(group){
+ group.userData.consuming=true;
+ group.userData.consumeStart=performance.now();
+}
+
+function updateConsume(group){
+ if(!group.userData.consuming)return;
+
+ const p=Math.min(1,(performance.now()-group.userData.consumeStart)/420);
+ const scale=1-p;
+ group.scale.setScalar(Math.max(.001,scale));
+ if(p>=1){
+  group.visible=false;
+  group.userData.consuming=false;
+ }
+}
+
+function interact(key){
+
+if(partyDone)return;
+
+if(key==='cake'){
+ if(counts.cake>=required.cake){
+  message('The cake is all gone! 🍰');return;
+ }
+ if(!cakeCut){
+  cakeCut=true;
+  message('The cake is cut! Now enjoy it. 🍰');
+  cake.rotation.z=.025;
+  setTimeout(()=>cake.rotation.z=0,300);
+  return;
+ }
+ counts.cake++;
+ message('Another delicious bite! 🍰');
+ if(counts.cake>=required.cake)popAway(cake);
+}
+else if(key==='drink'){
+ if(counts.drink>=required.drink){
+  message('The drink is empty! 🥤');return;
+ }
+ counts.drink++;
+ const remaining=1-counts.drink/required.drink;
+ liquid.scale.y=remaining;
+ liquid.position.y=.055+(remaining*.215);
+ liquidTop.scale.set(1,1,Math.max(.001,remaining));
+ liquidTop.position.y=.06+remaining*.43;
+ drink.rotation.x=-.22;
+ drink.rotation.z=-.12;
+ setTimeout(()=>drink.rotation.set(0,0,0),360);
+ message(counts.drink>=required.drink?'You finished your drink! 🥤':'Cheers! One sip down. 🥤');
+ if(counts.drink>=required.drink){
+  glass.material.opacity=.12;
+  straw.visible=false;
+  liquid.visible=false;
+  liquidTop.visible=false;
+ }
+}
+else if(key==='pizza'){
+ if(counts.pizza>=required.pizza){
+  message('All the pizza is gone! 🍕');return;
+ }
+ pizzaSlices[counts.pizza].visible=false;
+ counts.pizza++;
+ message('One more tasty pizza slice! 🍕');
+ if(counts.pizza>=required.pizza)popAway(pizza);
+}
+else{
+ const group={donut,cupcake,cookie,icecream}[key];
+ if(counts[key]>=required[key]){
+  message('That treat is already finished! 😋');return;
+ }
+ counts[key]=1;
+ popAway(group);
+ const names={
+  donut:'Sweet donut finished! 🍩',
+  cupcake:'Cupcake enjoyed! 🧁',
+  cookie:'Cookie crumbs everywhere! 🍪',
+  icecream:'Ice cream finished! 🍦'
+ };
+ message(names[key]);
+}
+
+checkCompletion();
+}
+
+// -------------------------------------
+// OBJECT RAYCASTING
+// -------------------------------------
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+const treatGroups=[cake,drink,pizza,donut,cupcake,cookie,icecream];
+
+function findTreat(object){
+ while(object&&object!==scene){
+  if(object.userData&&object.userData.treat)return object.userData.treat;
+  object=object.parent;
+ }
+ return null;
+}
+
+renderer.domElement.addEventListener('pointerup',e=>{
+ const rect=renderer.domElement.getBoundingClientRect();
+ pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+ pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+
+ const hits=raycaster.intersectObjects(scene.children,true);
+ if(!hits.length)return;
+
+ const key=findTreat(hits[0].object);
+ if(!key)return;
+
+ selectTreat(key);
+ interact(key);
+});
+
+// -------------------------------------
+// INTRO + NAVIGATION
+// -------------------------------------
+$('enter').addEventListener('click',()=>{
+ if(entered)return;
+ entered=true;
+ $('intro').classList.add('hide');
+ message('Welcome to our Christmas party! 🎉');
+ startMusic();
+});
+
+$('continueBtn').addEventListener('click',()=>{
+ if(!partyDone){
+  message('Enjoy all the treats first! 🎄');
+  return;
+ }
+ window.location.href='mywish.html';
+});
+
+$('closeCompletion').addEventListener('click',()=>{
+ $('completion').classList.remove('show');
+});
+
+// -------------------------------------
+// MUSIC
+// -------------------------------------
+function startMusic(){
+ if(!musicEnabled)return;
+
+ if(!audio||audio.state==='closed'){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+ }
+
+ if(audio.state==='suspended')audio.resume();
+ clearTimeout(musicTimer);
+
+ const master=audio.createGain();
+ master.gain.value=.022;
+ master.connect(audio.destination);
+
+ const notes=[523,659,784,659,587,698,880,698];
+ let i=0;
+
+ function play(){
+  if(!audio||audio.state==='closed'||!musicEnabled)return;
+
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.type='sine';
+  osc.frequency.value=notes[i++%notes.length];
+
+  gain.gain.setValueAtTime(.0001,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.11,audio.currentTime+.06);
+  gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.42);
+
+  osc.connect(gain);
+  gain.connect(master);
+  osc.start();
+  osc.stop(audio.currentTime+.44);
+
+  musicTimer=setTimeout(play,470);
+ }
+ play();
+}
+
+$('sound').addEventListener('click',()=>{
+ musicEnabled=!musicEnabled;
+ $('sound').textContent=musicEnabled?'♫ SOUND ON':'♫ SOUND OFF';
+
+ if(!musicEnabled){
+  clearTimeout(musicTimer);
+  if(audio&&audio.state!=='closed')audio.suspend();
+ }else if(entered){
+  startMusic();
+ }
+});
+
+// -------------------------------------
+// ANIMATION LOOP
+// -------------------------------------
+const clock=new THREE.Clock();
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ const t=clock.getElapsedTime();
+
+ // Gentle movement
+ balloons.forEach((b,i)=>{
+  b.position.y+=Math.sin(t*1.3+i)*.0017;
+  b.rotation.z=Math.sin(t+i)*.045;
+ });
+
+ tree.rotation.y=Math.sin(t*.16)*.018;
+
+ treeLights.forEach((b,i)=>{
+  b.material.emissiveIntensity=.45+Math.sin(t*3+i)*.48;
+ });
+
+ fairyLights.forEach((b,i)=>{
+  b.material.emissiveIntensity=.35+Math.sin(t*2.5+i*.7)*.5;
+ });
+
+ flames.forEach((f,i)=>{
+  f.scale.y=1+Math.sin(t*12+i)*.2;
+  f.scale.x=1+Math.sin(t*9+i)*.08;
+ });
+
+ fireGroup.children.forEach((f,i)=>{
+  f.scale.y=1.7+Math.sin(t*9+f.userData.phase)*.5;
+  f.position.x+=Math.sin(t*4+i)*.0007;
+ });
+
+ fireplaceLight.intensity=7+Math.sin(t*8)*2;
+
+ updateConsume(cake);
+ updateConsume(pizza);
+ updateConsume(donut);
+ updateConsume(cupcake);
+ updateConsume(cookie);
+ updateConsume(icecream);
+
+ if(celebration){
+  confetti.forEach(c=>{
+   if(!c.visible)return;
+   c.position.y-=c.userData.speed;
+   c.rotation.z+=.025;
+   c.position.x+=Math.sin(t+c.position.y)*.002;
+   if(c.position.y<-.2){
+    c.position.y=6+Math.random()*3;
+    c.position.x=(Math.random()-.5)*12;
+   }
+  });
+ }
+
+ composer.render();
+}
+
+animate();
+
+// -------------------------------------
+// RESPONSIVE RESIZE
+// -------------------------------------
+addEventListener('resize',()=>{
+ const w=innerWidth;
+ const h=innerHeight;
+
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+
+ renderer.setSize(w,h);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,w<700?1.25:1.7));
+ composer.setSize(w,h);
+ bloom.setSize(w,h);
+});
+
+// Initial state
+selectTreat('cake');
+updateProgress();
+</script>
+</body>
+</html>

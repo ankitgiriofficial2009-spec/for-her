@@ -1,0 +1,1066 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101b2b">
+<title>Christmas Gift Room</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+:root{
+    --night:#101b2b;
+    --night2:#17283b;
+    --gold:#e6c982;
+    --gold2:#fff0bd;
+    --muted:#aab8c8;
+    --silver:#dce5ed;
+}
+
+html,body{width:100%;min-height:100%}
+
+body{
+    color:#fff;
+    font-family:'DM Sans',sans-serif;
+    background:#101b2b;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.scene{
+    position:relative;
+    min-height:100vh;
+    padding-bottom:45px;
+    overflow:hidden;
+    isolation:isolate;
+    background:
+        radial-gradient(ellipse at 50% 0%,rgba(93,133,164,.24),transparent 45%),
+        radial-gradient(ellipse at 5% 55%,rgba(66,102,137,.15),transparent 35%),
+        radial-gradient(ellipse at 95% 75%,rgba(186,146,83,.09),transparent 35%),
+        linear-gradient(155deg,#101b2b,#16283a 52%,#0d1725);
+}
+
+.scene:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    opacity:.3;
+    background-image:
+        radial-gradient(rgba(255,255,255,.12) .7px,transparent .7px);
+    background-size:21px 21px;
+}
+
+.scene:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    box-shadow:inset 0 0 130px rgba(0,0,0,.38);
+}
+
+/* DECORATIONS */
+
+.orb{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:-1;
+    filter:blur(1px);
+}
+
+.orb.one{
+    width:210px;height:210px;
+    top:180px;left:-130px;
+    background:radial-gradient(circle,rgba(91,140,180,.16),transparent 70%);
+}
+
+.orb.two{
+    width:260px;height:260px;
+    top:500px;right:-170px;
+    background:radial-gradient(circle,rgba(220,180,107,.12),transparent 70%);
+}
+
+/* LIGHT STRING */
+
+.lights{
+    position:absolute;
+    top:0;left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-around;
+    padding:17px 9px 0;
+    z-index:5;
+}
+
+.lights span{
+    width:7px;height:10px;
+    border-radius:50% 50% 45% 45%;
+    background:#ffe7a4;
+    box-shadow:0 0 7px #ffe7a4,0 0 17px rgba(255,216,125,.7);
+    animation:lightGlow 2.5s ease-in-out infinite alternate;
+}
+
+.lights span:nth-child(2n){animation-delay:.6s}
+.lights span:nth-child(3n){animation-delay:1.2s}
+
+@keyframes lightGlow{
+    from{opacity:.45;filter:brightness(.8)}
+    to{opacity:1;filter:brightness(1.4)}
+}
+
+/* SNOW */
+
+.snow{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:1;
+}
+
+.snow i{
+    position:absolute;
+    top:-15px;
+    border-radius:50%;
+    background:#fff;
+    opacity:.6;
+    box-shadow:0 0 6px white;
+    animation:snowfall linear infinite;
+}
+
+@keyframes snowfall{
+    to{transform:translate3d(30px,110vh,0)}
+}
+
+/* HEADER */
+
+.header{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:78px 20px 22px;
+}
+
+.eyebrow{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:11px;
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:3.5px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+.eyebrow:before,.eyebrow:after{
+    content:"";
+    width:24px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+}
+
+.eyebrow:after{transform:rotate(180deg)}
+
+.header h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(38px,8vw,49px);
+    line-height:.98;
+    font-weight:500;
+    letter-spacing:.3px;
+}
+
+.header h1 em{
+    font-style:normal;
+    color:#f1d69b;
+}
+
+.header p{
+    margin-top:15px;
+    font-size:11px;
+    line-height:1.8;
+    letter-spacing:.3px;
+    color:#b8c6d3;
+}
+
+.header .small-star{
+    color:#e8c982;
+    font-size:13px;
+    margin-top:15px;
+    letter-spacing:9px;
+}
+
+/* PROGRESS */
+
+.progress-area{
+    position:relative;
+    z-index:3;
+    width:min(86%,360px);
+    margin:14px auto 28px;
+}
+
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:9px;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    color:#aebdca;
+    margin-bottom:10px;
+}
+
+.progress-info strong{
+    color:#f0d69b;
+    font-weight:500;
+}
+
+.progress-track{
+    height:3px;
+    background:rgba(255,255,255,.12);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#b58c4d,#fff0bd);
+    box-shadow:0 0 12px rgba(245,208,130,.5);
+    transition:width .65s ease;
+}
+
+/* GRID */
+
+.cards-grid{
+    position:relative;
+    z-index:3;
+    width:min(91%,430px);
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px 15px;
+    align-items:start;
+}
+
+.card-wrap{min-width:0}
+
+.card-wrap:nth-child(7){
+    grid-column:1/3;
+    justify-self:center;
+    width:calc(50% - 7px);
+}
+
+/* CARD */
+
+.scratch-card{
+    width:100%;
+    height:190px;
+    position:relative;
+    border-radius:17px;
+    perspective:1000px;
+    transition:opacity .4s ease,filter .4s ease;
+}
+
+.card-wrap:nth-child(7) .scratch-card{height:205px}
+
+.scratch-card.locked{
+    opacity:.36;
+    filter:saturate(.45);
+}
+
+.card-inner{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    border-radius:17px;
+    border:1px solid rgba(228,202,148,.65);
+    background:linear-gradient(145deg,#294359,#1a2e43 55%,#172638);
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.12);
+    transition:background .8s ease,border-color .8s ease,box-shadow .8s ease;
+}
+
+.card-inner:before{
+    content:"";
+    position:absolute;
+    inset:7px;
+    border:1px solid rgba(226,202,151,.2);
+    border-radius:11px;
+    pointer-events:none;
+    z-index:2;
+}
+
+/* Card decoration */
+
+.card-inner:after{
+    content:"✦";
+    position:absolute;
+    right:15px;
+    bottom:12px;
+    color:rgba(242,218,166,.25);
+    font-size:22px;
+    pointer-events:none;
+}
+
+/* REWARD CONTENT */
+
+.hidden-content{
+    position:absolute;
+    inset:0;
+    padding:17px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#f6e8c7;
+    background:
+        radial-gradient(circle at 50% 10%,rgba(190,213,225,.15),transparent 65%),
+        linear-gradient(145deg,#304b60,#192d42);
+}
+
+.card-number{
+    position:absolute;
+    top:15px;left:16px;
+    font-size:9px;
+    letter-spacing:2px;
+    color:#b7a57f;
+}
+
+.secret-icon{
+    font-size:27px;
+    margin-bottom:9px;
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));
+}
+
+.hidden-content h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+    font-weight:600;
+    line-height:1;
+    margin-bottom:8px;
+}
+
+.hidden-content p{
+    font-size:10px;
+    line-height:1.6;
+    color:#b9c6d1;
+    max-width:190px;
+}
+
+/* GOLD REVEAL */
+
+.scratch-card.revealed .card-inner{
+    background:linear-gradient(135deg,#fff0bd,#d6ac59 30%,#f8e2a0 52%,#b98632 78%,#f5d78e);
+    border-color:#fff0bd;
+    box-shadow:
+        0 14px 34px rgba(0,0,0,.3),
+        0 0 23px rgba(235,194,104,.28),
+        inset 0 1px 0 #fff9df;
+    animation:goldFlash .9s ease;
+}
+
+.scratch-card.revealed .hidden-content{
+    color:#614317;
+    background:
+        radial-gradient(circle at 50% 12%,rgba(255,255,255,.5),transparent 65%),
+        linear-gradient(145deg,#fff1bf,#e8c875 50%,#c18c36);
+}
+
+.scratch-card.revealed .card-number{
+    color:rgba(92,59,16,.6);
+}
+
+.scratch-card.revealed .hidden-content p{
+    color:#78551f;
+}
+
+.scratch-card.revealed .card-inner:before{
+    border-color:rgba(104,69,21,.35);
+}
+
+.scratch-card.revealed .card-inner:after{
+    color:rgba(106,71,20,.38);
+}
+
+@keyframes goldFlash{
+    0%{filter:brightness(1)}
+    35%{filter:brightness(1.35)}
+    100%{filter:brightness(1)}
+}
+
+/* Golden shine */
+
+.scratch-card.revealed .hidden-content:after{
+    content:"";
+    position:absolute;
+    top:-80%;
+    left:-100%;
+    width:60%;
+    height:260%;
+    transform:rotate(25deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+    animation:goldShine 1.4s ease .1s;
+    pointer-events:none;
+}
+
+@keyframes goldShine{
+    to{left:160%}
+}
+
+/* SCRATCH FOIL */
+
+.scratch-layer{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border-radius:17px;
+    z-index:5;
+    touch-action:none;
+    cursor:crosshair;
+}
+
+.scratch-label{
+    position:absolute;
+    inset:0;
+    z-index:7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    pointer-events:none;
+    transition:opacity .25s ease;
+}
+
+.scratch-label span{
+    padding:9px 13px;
+    border-radius:30px;
+    font-size:8px;
+    letter-spacing:1.5px;
+    color:#fff;
+    border:1px solid rgba(255,255,255,.45);
+    background:rgba(22,37,52,.62);
+    backdrop-filter:blur(8px);
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+/* BUTTONS */
+
+.card-action{
+    min-height:39px;
+    margin-top:9px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.next-btn{
+    display:none;
+    padding:10px 15px;
+    border-radius:30px;
+    color:#f4dfae;
+    font-family:'DM Sans',sans-serif;
+    font-size:9px;
+    letter-spacing:.7px;
+    background:linear-gradient(135deg,rgba(221,192,130,.17),rgba(255,255,255,.05));
+    border:1px solid rgba(228,202,148,.65);
+    cursor:pointer;
+    backdrop-filter:blur(7px);
+}
+
+.next-btn.show{
+    display:block;
+    animation:buttonIn .4s ease both;
+}
+
+@keyframes buttonIn{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.next-btn:active,.spin-btn:active{transform:scale(.95)}
+
+/* SPIN */
+
+.spin-area{
+    grid-column:1/3;
+    display:none;
+    text-align:center;
+    padding:14px 0 5px;
+}
+
+.spin-area.show{
+    display:block;
+    animation:spinIn .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.spin-small{
+    font-size:9px;
+    letter-spacing:2px;
+    color:#c8b88f;
+    margin-bottom:14px;
+}
+
+.spin-btn{
+    position:relative;
+    overflow:hidden;
+    padding:14px 32px;
+    border-radius:40px;
+    border:1px solid #fff0bc;
+    background:linear-gradient(135deg,#fff0bb,#e6c16e 52%,#bd8c3b);
+    color:#483315;
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 20px rgba(239,204,130,.2);
+}
+
+@keyframes spinIn{
+    from{opacity:0;transform:translateY(18px) scale(.94)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* FOOTER */
+
+.footer-note{
+    position:relative;
+    z-index:3;
+    margin-top:35px;
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:17px;
+    font-style:italic;
+    color:#b9c4cf;
+}
+
+.footer-note span{color:#e9ce8d}
+
+/* MOBILE */
+
+@media(max-width:360px){
+    .cards-grid{gap:21px 11px;width:93%}
+    .scratch-card{height:178px}
+    .card-wrap:nth-child(7) .scratch-card{height:193px}
+    .hidden-content{padding:12px}
+    .hidden-content h2{font-size:22px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <div class="lights">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="snow" id="snow"></div>
+
+    <header class="header">
+        <div class="eyebrow">Our First Christmas</div>
+
+        <h1>A Room Full of<br><em>Little Surprises</em></h1>
+
+        <p>
+            Seven little gifts, waiting to be discovered.<br>
+            Scratch each one and see what's inside.
+        </p>
+
+        <div class="small-star">✦ ✧ ✦</div>
+    </header>
+
+    <div class="progress-area">
+        <div class="progress-info">
+            <span>Gift collection</span>
+            <strong id="progressText">0 / 7 opened</strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <main class="cards-grid" id="cardsGrid">
+
+        <!-- CARD 1 -->
+        <div class="card-wrap">
+            <div class="scratch-card" data-card="1">
+                <div class="card-inner">
+                    <div class="hidden-content">
+                        <span class="card-number">GIFT 01</span>
+                        <div class="secret-icon">❤️</div>
+                        <h2>A Promise to Support </h2>
+                        <p>No matter you are wrong or right, I'll always cheer for you, believe in you and always support you</p>
+                    </div>
+                    <canvas class="scratch-layer"></canvas>
+                    <div class="scratch-label"><span>✦ SCRATCH TO REVEAL ✦</span></div>
+                </div>
+            </div>
+            <div class="card-action"><button class="next-btn">Next Gift →</button></div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card-wrap">
+            <div class="scratch-card locked" data-card="2">
+                <div class="card-inner">
+                    <div class="hidden-content">
+                        <span class="card-number">GIFT 02</span>
+                        <div class="secret-icon">🫶</div>
+                        <h2>A Promise to Stay </h2>
+                        <p>I'll always with you, even when things get difficult. You won't have to face every tough day alone..</p>
+                    </div>
+                    <canvas class="scratch-layer"></canvas>
+                    <div class="scratch-label"><span>✦ SCRATCH TO REVEAL ✦</span></div>
+                </div>
+            </div>
+            <div class="card-action"><button class="next-btn">Next Gift →</button></div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card-wrap">
+            <div class="scratch-card locked" data-card="3">
+                <div class="card-inner">
+                    <div class="hidden-content">
+                        <span class="card-number">GIFT 03</span>
+                        <div class="secret-icon">🌷</div>
+                        <h2> A Promise to Care</h2>
+                        <p>I'll always care about your feelings, your happiness and the little things that matter to you</p>
+                    </div>
+                    <canvas class="scratch-layer"></canvas>
+                    <div class="scratch-label"><span>✦ SCRATCH TO REVEAL ✦</span></div>
+                </div>
+            </div>
+            <div class="card-action"><button class="next-btn">Next Gift →</button></div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card-wrap">
+            <div class="scratch-card locked" data-card="4">
+                <div class="card-inner">
+                    <div class="hidden-content">
+                        <span class="card-number">GIFT 04</span>
+                        <div class="secret-icon">🤍</div>
+                        <h2>A Promise to Understand</h2>
+                        <p>I'll never intentionally hurt you. I'll always try to understand you instead of making you feel unheard.</p>
+                    </div>
+                    <canvas class="scratch-layer"></canvas>
+                    <div class="scratch-label"><span>✦ SCRATCH TO REVEAL ✦</span></div>
+                </div>
+            </div>
+            <div class="card-action"><button class="next-btn">Next Gift →</button></div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="card-wrap">
+            <div class="scratch-card locked" data-card="5">
+                <div class="card-inner">
+                    <div class="hidden-content">
+                        <span class="card-number">GIFT 05</span>
+                        <div class="secret-icon">✈️</div>
+                        <h2>A Promise to Meet </h2>
+                        <p>One day, I'll come to meet you. And hopefully, we'll finally turn all our virtual memories into real ones.</p>
+                    </div>
+                    <canvas class="scratch-layer"></canvas>
+                    <div class="scratch-label"><span>✦ SCRATCH TO REVEAL ✦</span></div>
+                </div>
+            </div>
+            <div class="card-action"><button class="next-btn">Next Gift →</button></div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="card-wrap">
+            <div class="scratch-card locked" data-card="6">
+                <div class="card-inner">
+                    <div class="hidden-content">
+                        <span class="card-number">GIFT 06</span>
+                        <div class="secret-icon">🔐</div>
+                        <h2>A Promise of Honesty</h2>
+                        <p>I'll always be honest with you. No fake promises, no unnecessary lies, just honesty and trust.</p>
+                    </div>
+                    <canvas class="scratch-layer"></canvas>
+                    <div class="scratch-label"><span>✦ SCRATCH TO REVEAL ✦</span></div>
+                </div>
+            </div>
+            <div class="card-action"><button class="next-btn">Next Gift →</button></div>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="card-wrap">
+            <div class="scratch-card locked" data-card="7">
+                <div class="card-inner">
+                    <div class="hidden-content">
+                        <span class="card-number">GIFT 07 • FINAL</span>
+                        <div class="secret-icon">🎡</div>
+                        <h2>SPIN ×1</h2>
+                        <p>Y“Your Christmas Spin awaits… Spin the wheel and discover your surprise! 🎡🎁.</p>
+                    </div>
+                    <canvas class="scratch-layer"></canvas>
+                    <div class="scratch-label"><span>✦ FINAL SURPRISE ✦</span></div>
+                </div>
+            </div>
+            <div class="card-action"><button class="next-btn">Spin ×1 →</button></div>
+        </div>
+
+        <div class="spin-area" id="spinArea">
+            <div class="spin-small">✦ THE FINAL SURPRISE IS WAITING ✦</div>
+            <button class="spin-btn" onclick="goToSpin()">🎡 Spin ×1</button>
+        </div>
+
+    </main>
+
+    <div class="footer-note">
+        A little magic, made with <span>♥</span>
+    </div>
+
+</div>
+
+<script>
+/* SNOW */
+
+const snow=document.getElementById("snow");
+
+for(let i=0;i<35;i++){
+    const flake=document.createElement("i");
+    const size=2+Math.random()*3;
+
+    flake.style.left=Math.random()*100+"%";
+    flake.style.width=size+"px";
+    flake.style.height=size+"px";
+    flake.style.animationDuration=(8+Math.random()*11)+"s";
+    flake.style.animationDelay=(-Math.random()*18)+"s";
+    flake.style.opacity=.2+Math.random()*.55;
+
+    snow.appendChild(flake);
+}
+
+
+/* PROGRESS */
+
+const cards=document.querySelectorAll(".scratch-card");
+const wraps=document.querySelectorAll(".card-wrap");
+
+let currentCard=0;
+let revealedCount=0;
+
+const progressText=document.getElementById("progressText");
+const progressFill=document.getElementById("progressFill");
+
+function updateProgress(){
+    progressText.textContent=revealedCount+" / 7 opened";
+    progressFill.style.width=(revealedCount/7*100)+"%";
+}
+
+
+/* SCRATCH ENGINE */
+
+function setupScratch(card,index){
+
+    const canvas=card.querySelector(".scratch-layer");
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});
+
+    let drawing=false;
+    let finished=false;
+    let lastPoint=null;
+    let width=0;
+    let height=0;
+    let lastCheck=0;
+
+    function resize(){
+
+        if(finished)return;
+
+        const rect=card.getBoundingClientRect();
+        if(!rect.width || !rect.height)return;
+
+        const ratio=Math.min(window.devicePixelRatio||1,2);
+
+        width=rect.width;
+        height=rect.height;
+
+        canvas.width=Math.round(width*ratio);
+        canvas.height=Math.round(height*ratio);
+
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+
+        drawFoil();
+    }
+
+    function drawFoil(){
+
+        ctx.globalCompositeOperation="source-over";
+        ctx.globalAlpha=1;
+
+        const g=ctx.createLinearGradient(0,0,width,height);
+
+        g.addColorStop(0,"#f7f7f5");
+        g.addColorStop(.16,"#9c9e9f");
+        g.addColorStop(.34,"#eeeeec");
+        g.addColorStop(.52,"#85898d");
+        g.addColorStop(.68,"#f7f7f4");
+        g.addColorStop(.84,"#a8aaab");
+        g.addColorStop(1,"#ededeb");
+
+        ctx.fillStyle=g;
+        ctx.fillRect(0,0,width,height);
+
+        /* Metallic texture */
+
+        for(let x=-height;x<width+height;x+=8){
+            ctx.beginPath();
+            ctx.moveTo(x,0);
+            ctx.lineTo(x+height,height);
+            ctx.strokeStyle="rgba(255,255,255,.2)";
+            ctx.lineWidth=1;
+            ctx.stroke();
+        }
+
+        /* Reflective light */
+
+        const glow=ctx.createRadialGradient(
+            width*.25,height*.2,0,
+            width*.25,height*.2,width*.8
+        );
+
+        glow.addColorStop(0,"rgba(255,255,255,.48)");
+        glow.addColorStop(1,"rgba(255,255,255,0)");
+
+        ctx.fillStyle=glow;
+        ctx.fillRect(0,0,width,height);
+
+        /* Foil grain */
+
+        for(let i=0;i<220;i++){
+            ctx.fillStyle=Math.random()>.5
+                ?"rgba(255,255,255,.18)"
+                :"rgba(35,35,35,.08)";
+
+            ctx.fillRect(
+                Math.random()*width,
+                Math.random()*height,
+                1,1
+            );
+        }
+    }
+
+    function position(e){
+        const r=canvas.getBoundingClientRect();
+        return {x:e.clientX-r.left,y:e.clientY-r.top};
+    }
+
+    function erase(x,y){
+
+        ctx.globalCompositeOperation="destination-out";
+
+        ctx.beginPath();
+
+        if(lastPoint){
+            ctx.moveTo(lastPoint.x,lastPoint.y);
+            ctx.lineTo(x,y);
+        }else{
+            ctx.moveTo(x,y);
+            ctx.lineTo(x+.1,y+.1);
+        }
+
+        ctx.lineWidth=37;
+        ctx.lineCap="round";
+        ctx.lineJoin="round";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x,y,18.5,0,Math.PI*2);
+        ctx.fill();
+
+        lastPoint={x,y};
+        ctx.globalCompositeOperation="source-over";
+    }
+
+    function scratch(e){
+
+        if(finished || index!==currentCard)return;
+
+        const p=position(e);
+
+        erase(p.x,p.y);
+
+        card.querySelector(".scratch-label").style.opacity="0";
+
+        const now=Date.now();
+
+        if(now-lastCheck>300){
+            lastCheck=now;
+            checkProgress();
+        }
+    }
+
+    function checkProgress(){
+
+        if(finished)return;
+
+        const data=ctx.getImageData(
+            0,0,canvas.width,canvas.height
+        ).data;
+
+        let clear=0;
+        let total=0;
+
+        for(let i=3;i<data.length;i+=64){
+            total++;
+            if(data[i]<80)clear++;
+        }
+
+        if(clear/total>=.48){
+            reveal();
+        }
+    }
+
+    function reveal(){
+
+        if(finished)return;
+
+        finished=true;
+        drawing=false;
+
+        card.classList.add("revealed");
+
+        canvas.style.transition="opacity .65s ease";
+        canvas.style.opacity="0";
+
+        setTimeout(()=>{
+            canvas.style.display="none";
+        },700);
+
+        const button=wraps[index].querySelector(".next-btn");
+
+        button.classList.add("show");
+
+        revealedCount++;
+        updateProgress();
+
+        if(navigator.vibrate){
+            navigator.vibrate([25,35,45]);
+        }
+
+        if(index===6){
+
+            button.textContent="Spin ×1 →";
+            button.onclick=goToSpin;
+
+            setTimeout(()=>{
+                document.getElementById("spinArea").classList.add("show");
+            },600);
+
+        }else{
+
+            button.onclick=()=>unlockNext(index);
+
+        }
+    }
+
+    canvas.addEventListener("pointerdown",e=>{
+
+        if(finished || index!==currentCard)return;
+
+        drawing=true;
+        lastPoint=null;
+
+        canvas.setPointerCapture(e.pointerId);
+
+        scratch(e);
+    });
+
+    canvas.addEventListener("pointermove",e=>{
+        if(drawing && !finished)scratch(e);
+    });
+
+    function stop(){
+        drawing=false;
+        lastPoint=null;
+
+        if(!finished)checkProgress();
+    }
+
+    canvas.addEventListener("pointerup",stop);
+    canvas.addEventListener("pointercancel",stop);
+    canvas.addEventListener("lostpointercapture",stop);
+
+    resize();
+
+    window.addEventListener("resize",resize);
+}
+
+
+/* UNLOCK NEXT */
+
+function unlockNext(index){
+
+    const next=index+1;
+
+    if(next>=cards.length)return;
+
+    const card=cards[next];
+
+    card.classList.remove("locked");
+    currentCard=next;
+
+    card.animate(
+        [
+            {opacity:.3,transform:"translateY(18px) scale(.96)"},
+            {opacity:1,transform:"translateY(0) scale(1)"}
+        ],
+        {
+            duration:650,
+            easing:"cubic-bezier(.2,.8,.2,1)"
+        }
+    );
+
+    setTimeout(()=>{
+        card.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+    },200);
+}
+
+
+/* INITIALIZE */
+
+cards.forEach((card,index)=>{
+    setupScratch(card,index);
+});
+
+
+/* FINAL SPIN */
+
+function goToSpin(){
+
+    localStorage.setItem("christmasSpinUnlocked","true");
+
+    window.location.href="spin.html";
+}
+</script>
+</body>
+</html>

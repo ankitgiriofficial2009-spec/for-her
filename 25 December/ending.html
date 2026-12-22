@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101018">
+
+<title>The Last Page | Our First Christmas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --gold:#e9c58f;
+  --cream:#f7dfb4;
+  --muted:#d9ccd4;
+}
+
+html,body{
+  width:100%;
+  min-height:100%;
+}
+
+body{
+  min-height:100svh;
+  overflow-x:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'DM Sans',sans-serif;
+  color:white;
+
+  background:
+    radial-gradient(ellipse at 50% 38%,
+    #49303e 0%,
+    #261d2d 43%,
+    #0c101b 100%);
+}
+
+/* BACKGROUND */
+
+.background-glow{
+  position:fixed;
+  width:400px;
+  height:400px;
+  background:#e6b875;
+  filter:blur(150px);
+  opacity:.12;
+  border-radius:50%;
+  top:28%;
+  left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+
+.ambient-glow{
+  position:fixed;
+  width:220px;
+  height:220px;
+  background:#b66c84;
+  filter:blur(130px);
+  opacity:.10;
+  bottom:5%;
+  right:-70px;
+  pointer-events:none;
+}
+
+#snow{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* MAIN */
+
+.container{
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:450px;
+  text-align:center;
+  padding:35px 18px;
+  animation:appear 1.6s ease both;
+}
+
+@keyframes appear{
+  from{
+    opacity:0;
+    transform:translateY(22px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.top{
+  font-size:9px;
+  letter-spacing:5px;
+  color:var(--gold);
+  margin-bottom:38px;
+  font-weight:500;
+}
+
+/* ORNAMENT */
+
+.ornament{
+  font-size:35px;
+  margin-bottom:25px;
+  filter:drop-shadow(0 0 15px #e6c48e40);
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-9px) rotate(8deg)}
+}
+
+/* HEADING */
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(40px,10vw,55px);
+  font-weight:500;
+  line-height:1.18;
+  color:var(--cream);
+  letter-spacing:.5px;
+  margin-bottom:25px;
+  text-shadow:0 0 35px #e6b87525;
+}
+
+.heading-line{
+  width:45px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 28px;
+}
+
+/* MESSAGE */
+
+.message{
+  color:var(--muted);
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  line-height:2;
+  max-width:345px;
+  margin:0 auto;
+  font-weight:400;
+}
+
+.message .highlight{
+  color:#f0d2a5;
+  font-style:italic;
+}
+
+/* DIVIDER */
+
+.divider{
+  width:55px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#d9b77e,transparent);
+  margin:32px auto;
+}
+
+/* SIGNATURE */
+
+.signature{
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  font-size:19px;
+  font-style:italic;
+  margin-bottom:35px;
+  line-height:1.6;
+}
+
+.signature span{
+  display:block;
+  font-family:'DM Sans',sans-serif;
+  font-size:10px;
+  font-style:normal;
+  letter-spacing:3px;
+  color:#ffffff65;
+  margin-top:10px;
+}
+
+/* BUTTON */
+
+.button-wrap{
+  display:flex;
+  justify-content:center;
+}
+
+button{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #e5bd80a0;
+  background:linear-gradient(
+    120deg,
+    #d9aa6d,
+    #f6dfb0,
+    #d9aa6d
+  );
+  background-size:200% auto;
+  color:#281a18;
+  padding:15px 30px;
+  border-radius:40px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  cursor:pointer;
+  transition:.5s;
+  box-shadow:
+    0 5px 30px #e6b87520,
+    inset 0 1px 0 #ffffff80;
+}
+
+button:hover{
+  background-position:right center;
+  transform:translateY(-3px);
+  box-shadow:0 8px 35px #e6b87545;
+}
+
+button:active{
+  transform:scale(.96);
+}
+
+/* FOOTER */
+
+.footer{
+  margin-top:42px;
+  font-size:8px;
+  letter-spacing:3px;
+  color:#ffffff50;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px){
+
+  .container{
+    padding:25px 12px;
+  }
+
+  .top{
+    font-size:8px;
+    letter-spacing:4px;
+    margin-bottom:32px;
+  }
+
+  .ornament{
+    font-size:31px;
+    margin-bottom:21px;
+  }
+
+  h1{
+    font-size:43px;
+  }
+
+  .message{
+    font-size:15px;
+    line-height:1.95;
+    max-width:320px;
+  }
+
+  .divider{
+    margin:26px auto;
+  }
+
+  .signature{
+    font-size:18px;
+    margin-bottom:29px;
+  }
+
+  .footer{
+    margin-top:34px;
+    font-size:7px;
+  }
+}
+
+@media(max-height:680px){
+
+  .container{
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+
+  .top{
+    margin-bottom:20px;
+  }
+
+  .ornament{
+    margin-bottom:12px;
+  }
+
+  h1{
+    margin-bottom:15px;
+  }
+
+  .heading-line{
+    margin-bottom:18px;
+  }
+
+  .message{
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  .divider{
+    margin:20px auto;
+  }
+
+  .signature{
+    margin-bottom:22px;
+  }
+
+  .footer{
+    margin-top:25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="ambient-glow"></div>
+
+<canvas id="snow"></canvas>
+
+<main class="container">
+
+  <div class="top">
+    OUR FIRST CHRISTMAS · 2026
+  </div>
+
+  <div class="ornament">❄️</div>
+
+  <h1>THE LAST<br>PAGE</h1>
+
+  <div class="heading-line"></div>
+
+  <p class="message">
+    And that's the end of our little Christmas world.
+
+    <br><br>
+
+    This little journey may end here,
+    but the memories we've made will always
+    have a special place.
+
+    <br><br>
+
+    Maybe next Christmas,
+    we'll create another little world
+    and make more memories together.
+
+    <br><br>
+
+    <span class="highlight">
+      Until then, take care. ✨
+    </span>
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="signature">
+    A story to cherish, always.
+    <span>— DELISHA ❤️</span>
+  </div>
+
+  <div class="button-wrap">
+    <button id="returnHome">
+      BACK TO OUR CHRISTMAS WORLD →
+    </button>
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE · DECEMBER 2026
+  </div>
+
+</main>
+
+<script>
+// ===================================
+// SNOWFALL
+// ===================================
+
+const canvas=document.getElementById('snow');
+const ctx=canvas.getContext('2d');
+
+let w,h,snow=[];
+
+function resize(){
+
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+
+  w=window.innerWidth;
+  h=window.innerHeight;
+
+  canvas.width=w*dpr;
+  canvas.height=h*dpr;
+
+  canvas.style.width=w+'px';
+  canvas.style.height=h+'px';
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  snow=Array.from({length:100},()=>({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:Math.random()*1.7+.4,
+    speed:Math.random()*.65+.2,
+    drift:Math.random()*.4-.2,
+    opacity:Math.random()*.5+.15
+  }));
+}
+
+function animate(){
+
+  ctx.clearRect(0,0,w,h);
+
+  snow.forEach(s=>{
+
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+    ctx.fillStyle=`rgba(255,255,255,${s.opacity})`;
+    ctx.fill();
+
+    s.y+=s.speed;
+    s.x+=s.drift;
+
+    if(s.y>h+5){
+      s.y=-5;
+      s.x=Math.random()*w;
+    }
+
+    if(s.x>w)s.x=0;
+    if(s.x<0)s.x=w;
+
+  });
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize',resize);
+
+resize();
+animate();
+
+
+// ===================================
+// UNLOCK EVERYTHING WHEN RETURNING HOME
+// ===================================
+
+document.getElementById("returnHome").addEventListener("click", () => {
+  localStorage.setItem("christmasJourneyComplete", "true");
+  window.location.href = "lobby.html";
+});
+
+</script>
+
+</body>
+</html>

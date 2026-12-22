@@ -1,0 +1,1929 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10131c">
+<title>Our First Christmas | Christmas Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#10131c;
+  color:white;
+  font-family:'DM Sans',sans-serif;
+}
+
+#scene{
+  position:fixed;
+  inset:0;
+}
+
+canvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+.vignette{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  background:linear-gradient(
+    180deg,
+    #080b1a55,
+    transparent 25%,
+    transparent 65%,
+    #080b1acc
+  );
+}
+
+header{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  z-index:5;
+  padding:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  pointer-events:none;
+}
+
+.brand{
+  font-size:9px;
+  letter-spacing:3px;
+  color:#f2d3a0;
+}
+
+.year{
+  font-size:10px;
+  color:#ffffffa0;
+  letter-spacing:1px;
+}
+
+.top-title{
+  position:absolute;
+  top:105px;
+  left:15px;
+  right:15px;
+  text-align:center;
+  z-index:4;
+  pointer-events:none;
+}
+
+.top-title h1{
+  font:600 clamp(30px,8vw,46px) 'Playfair Display',serif;
+  color:#f7e5c6;
+  line-height:1.15;
+  text-shadow:0 4px 30px #0008;
+}
+
+.top-title p{
+  font-size:10px;
+  color:#ffffffa0;
+  margin-top:8px;
+}
+
+.room-status{
+  position:absolute;
+  top:190px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:4;
+  padding:8px 15px;
+  border-radius:30px;
+  background:#ffffff12;
+  border:1px solid #ffffff20;
+  backdrop-filter:blur(14px);
+  font-size:9px;
+  letter-spacing:1px;
+  color:#f1dfc5;
+  white-space:nowrap;
+}
+
+.navigation{
+  position:absolute;
+  z-index:6;
+  bottom:25px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  padding:0 155px 0 12px;
+}
+
+.nav{
+  position:relative;
+  flex:1;
+  max-width:88px;
+  min-width:0;
+  height:75px;
+  border:1px solid #ffffff22;
+  border-radius:17px;
+  background:#171c27b8;
+  backdrop-filter:blur(18px);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  cursor:pointer;
+  transition:.25s;
+  box-shadow:0 8px 25px #0004;
+}
+
+.nav .emoji{
+  font-size:22px;
+  line-height:1;
+}
+
+.nav .nav-name{
+  font-size:8px;
+  letter-spacing:.5px;
+  color:#ffffffb8;
+}
+
+.nav.current{
+  background:linear-gradient(145deg,#f2d7a8,#c69a61);
+  border-color:#ffe7bd;
+  color:#291b15;
+  box-shadow:0 0 24px #e6bd8060;
+  transform:translateY(-8px);
+}
+
+.nav.current .nav-name{
+  color:#49301d;
+  font-weight:800;
+}
+
+.nav.locked{
+  opacity:.38;
+  filter:grayscale(.7);
+}
+
+.nav:active{
+  transform:scale(.94);
+}
+
+.nav.current:active{
+  transform:translateY(-5px) scale(.96);
+}
+
+.nav .lock{
+  position:absolute;
+  top:5px;
+  right:7px;
+  font-size:9px;
+}
+
+.journey{
+  position:absolute;
+  z-index:5;
+  bottom:120px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(330px,88%);
+  text-align:center;
+  pointer-events:none;
+}
+
+.journey-box{
+  padding:11px 16px;
+  border:1px solid #ffffff20;
+  border-radius:15px;
+  background:#101521a8;
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 30px #0003;
+}
+
+.journey-title{
+  font-size:8px;
+  letter-spacing:2px;
+  color:#e8c997;
+}
+
+.journey-text{
+  font-size:11px;
+  margin-top:5px;
+  color:#ffffffd6;
+}
+
+#toast{
+  position:absolute;
+  z-index:20;
+  left:50%;
+  bottom:205px;
+  transform:translate(-50%,12px);
+  opacity:0;
+  padding:11px 17px;
+  border-radius:30px;
+  background:#151a26ed;
+  border:1px solid #ffffff22;
+  font-size:11px;
+  white-space:nowrap;
+  transition:.3s;
+  pointer-events:none;
+}
+
+#toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+.sound{
+  position:absolute;
+  top:60px;
+  right:18px;
+  z-index:7;
+  padding:8px 11px;
+  border-radius:30px;
+  color:#f2d3a0;
+  background:#ffffff12;
+  border:1px solid #ffffff22;
+  font-size:9px;
+  cursor:pointer;
+}
+
+.entry{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(
+    ellipse at 50% 45%,
+    #47303b,
+    #171622 65%,
+    #090c15
+  );
+  transition:opacity .9s,visibility .9s;
+  padding:25px;
+}
+
+.entry.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.entry-card{
+  width:100%;
+  max-width:370px;
+  text-align:center;
+  padding:36px 24px;
+  background:#ffffff0b;
+  border:1px solid #ffffff25;
+  border-radius:25px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 25px 80px #0008;
+}
+
+.entry-icon{
+  font-size:47px;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-9px)}
+}
+
+.entry-small{
+  font-size:9px;
+  letter-spacing:4px;
+  color:#e9c58e;
+  margin-top:18px;
+}
+
+.entry h2{
+  font:600 37px 'Playfair Display',serif;
+  color:#f4d9aa;
+  margin-top:12px;
+  line-height:1.15;
+}
+
+.entry p{
+  font-size:12px;
+  line-height:1.8;
+  color:#ffffffa8;
+  margin:17px 0 25px;
+}
+
+.enter{
+  border:0;
+  border-radius:30px;
+  padding:14px 26px;
+  background:linear-gradient(120deg,#e4b878,#fff0ce);
+  color:#281b14;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+@media(max-width:500px){
+
+  header{
+    padding:17px 13px;
+  }
+
+  .brand{
+    font-size:8px;
+    letter-spacing:2px;
+  }
+
+  .year{
+    font-size:8px;
+  }
+
+  .sound{
+    top:52px;
+    right:12px;
+  }
+
+  .top-title{
+    top:90px;
+  }
+
+  .top-title h1{
+    font-size:32px;
+  }
+
+  .top-title p{
+    font-size:9px;
+  }
+
+  .room-status{
+    top:175px;
+    font-size:8px;
+    padding:8px 12px;
+  }
+
+  .navigation{
+    bottom:23px;
+    gap:6px;
+    padding:0 112px 0 8px;
+  }
+
+  .nav{
+    height:68px;
+    border-radius:14px;
+  }
+
+  .nav .emoji{
+    font-size:19px;
+  }
+
+  .nav .nav-name{
+    font-size:7px;
+  }
+
+  .journey{
+    bottom:108px;
+    width:88%;
+  }
+
+  .journey-box{
+    padding:10px 12px;
+  }
+
+  .journey-text{
+    font-size:10px;
+  }
+
+  #toast{
+    bottom:190px;
+    font-size:10px;
+  }
+}
+
+@media(max-width:380px){
+
+  .top-title{
+    top:85px;
+  }
+
+  .top-title h1{
+    font-size:29px;
+  }
+
+  .room-status{
+    top:165px;
+  }
+
+  .navigation{
+    gap:5px;
+    padding-right:108px;
+  }
+
+  .nav{
+    height:64px;
+  }
+
+  .nav .emoji{
+    font-size:18px;
+  }
+
+  .nav .nav-name{
+    font-size:6.5px;
+  }
+
+  .journey{
+    bottom:101px;
+  }
+}
+
+@media(min-width:700px){
+
+  .top-title{
+    top:85px;
+  }
+
+  .room-status{
+    top:175px;
+  }
+
+  .navigation{
+    max-width:650px;
+    margin:auto;
+    padding:0 140px 0 12px;
+  }
+
+  .journey{
+    bottom:120px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .entry-icon{
+    animation:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="scene"></div>
+<div class="vignette"></div>
+
+<header>
+  <div class="brand">OUR FIRST CHRISTMAS</div>
+  <div class="year">DECEMBER · 2026</div>
+</header>
+
+<button class="sound" id="sound">♫ SOUND OFF</button>
+
+<div class="top-title">
+  <h1>Christmas Home</h1>
+  <p>A little Christmas world, just for you.</p>
+</div>
+
+<div class="room-status" id="roomStatus">
+  ✦ THE CHRISTMAS ROOM ✦
+</div>
+
+<div class="journey">
+  <div class="journey-box">
+    <div class="journey-title">YOUR CHRISTMAS JOURNEY</div>
+    <div class="journey-text" id="journeyText">
+      Your first surprise is waiting 💌
+    </div>
+  </div>
+</div>
+
+<div class="navigation">
+
+  <button class="nav" data-key="wish" data-page="wish.html">
+    <span class="emoji">💌</span>
+    <span class="nav-name">WISH</span>
+  </button>
+
+  <button class="nav" data-key="gifts" data-page="gifts.html">
+    <span class="emoji">🎁</span>
+    <span class="nav-name">GIFTS</span>
+  </button>
+
+  <button class="nav" data-key="games" data-page="games.html">
+    <span class="emoji">🎮</span>
+    <span class="nav-name">GAMES</span>
+  </button>
+
+  <button class="nav" data-key="party" data-page="party.html">
+    <span class="emoji">🎂</span>
+    <span class="nav-name">PARTY</span>
+  </button>
+
+  <button class="nav" data-key="mywish" data-page="mywish.html">
+    <span class="emoji">⭐</span>
+    <span class="nav-name">MY WISH</span>
+  </button>
+
+</div>
+
+<div id="toast"></div>
+
+<div class="entry" id="entry">
+  <div class="entry-card">
+
+    <div class="entry-icon">🎄</div>
+
+    <div class="entry-small">OUR FIRST CHRISTMAS</div>
+
+    <h2>A little world<br>made for you ❤️</h2>
+
+    <p>
+      The lights are glowing, the snow is falling
+      and your Christmas journey is waiting.
+      Come on in.
+    </p>
+
+    <button class="enter" id="enter">
+      ENTER OUR WORLD ✨
+    </button>
+
+  </div>
+</div>
+
+<script type="module">
+
+import * as THREE from 'three';
+
+import {
+  OrbitControls
+} from 'three/addons/controls/OrbitControls.js';
+
+import {
+  RoomEnvironment
+} from 'three/addons/environments/RoomEnvironment.js';
+
+import {
+  EffectComposer
+} from 'three/addons/postprocessing/EffectComposer.js';
+
+import {
+  RenderPass
+} from 'three/addons/postprocessing/RenderPass.js';
+
+import {
+  UnrealBloomPass
+} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+// ===================================
+// SCENE
+// ===================================
+
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0x101521);
+scene.fog=new THREE.Fog(0x101521,12,24);
+
+const camera=new THREE.PerspectiveCamera(
+  43,
+  innerWidth/innerHeight,
+  .1,
+  60
+);
+
+camera.position.set(7,5.2,9);
+
+const renderer=new THREE.WebGLRenderer({
+  antialias:true,
+  powerPreference:'high-performance'
+});
+
+renderer.setSize(innerWidth,innerHeight);
+
+renderer.setPixelRatio(
+  Math.min(devicePixelRatio,1.5)
+);
+
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+
+document
+  .getElementById('scene')
+  .appendChild(renderer.domElement);
+
+const pmrem=new THREE.PMREMGenerator(renderer);
+
+scene.environment=
+  pmrem.fromScene(
+    new RoomEnvironment(),
+    .04
+  ).texture;
+
+pmrem.dispose();
+
+// ===================================
+// CAMERA CONTROLS
+// ===================================
+
+const controls=new OrbitControls(
+  camera,
+  renderer.domElement
+);
+
+controls.target.set(0,1.6,-.7);
+
+controls.enableDamping=true;
+controls.dampingFactor=.06;
+
+controls.enablePan=false;
+controls.enableZoom=false;
+
+controls.minAzimuthAngle=-.35;
+controls.maxAzimuthAngle=.35;
+
+controls.minPolarAngle=1.05;
+controls.maxPolarAngle=1.35;
+
+controls.rotateSpeed=.25;
+
+controls.update();
+
+// ===================================
+// POST PROCESSING
+// ===================================
+
+const composer=new EffectComposer(renderer);
+
+composer.addPass(
+  new RenderPass(scene,camera)
+);
+
+const bloom=new UnrealBloomPass(
+  new THREE.Vector2(innerWidth,innerHeight),
+  .35,
+  .5,
+  .82
+);
+
+composer.addPass(bloom);
+
+// ===================================
+// MATERIALS AND HELPERS
+// ===================================
+
+function material(
+  color,
+  roughness=.7,
+  metalness=0,
+  extra={}
+){
+
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness,
+    metalness,
+    ...extra
+  });
+
+}
+
+function box(
+  w,h,d,mat,x,y,z,parent=scene
+){
+
+  const m=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),
+    mat
+  );
+
+  m.position.set(x,y,z);
+
+  m.castShadow=true;
+  m.receiveShadow=true;
+
+  parent.add(m);
+
+  return m;
+}
+
+function sphere(
+  r,mat,x,y,z,parent=scene
+){
+
+  const m=new THREE.Mesh(
+    new THREE.SphereGeometry(r,20,16),
+    mat
+  );
+
+  m.position.set(x,y,z);
+  m.castShadow=true;
+
+  parent.add(m);
+
+  return m;
+}
+
+function cylinder(
+  rt,rb,h,mat,x,y,z,parent=scene
+){
+
+  const m=new THREE.Mesh(
+    new THREE.CylinderGeometry(rt,rb,h,32),
+    mat
+  );
+
+  m.position.set(x,y,z);
+  m.castShadow=true;
+
+  parent.add(m);
+
+  return m;
+}
+
+function makeWoodTexture(){
+
+  const c=document.createElement('canvas');
+
+  c.width=512;
+  c.height=512;
+
+  const ctx=c.getContext('2d');
+
+  ctx.fillStyle='#72503a';
+  ctx.fillRect(0,0,512,512);
+
+  for(let i=0;i<2500;i++){
+
+    ctx.globalAlpha=Math.random()*.18;
+
+    ctx.fillStyle=
+      Math.random()>.5
+        ?'#c18b5b'
+        :'#302019';
+
+    ctx.fillRect(
+      Math.random()*512,
+      Math.random()*512,
+      Math.random()*150+10,
+      1
+    );
+
+  }
+
+  ctx.globalAlpha=1;
+
+  const t=new THREE.CanvasTexture(c);
+
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  t.repeat.set(3,3);
+
+  return t;
+}
+
+const wood=new THREE.MeshStandardMaterial({
+  map:makeWoodTexture(),
+  roughness:.65
+});
+
+const wall=material(0x34313b,.92);
+const dark=material(0x30221e);
+const gold=material(0xd9b36e,.25,.6);
+const green=material(0x164632,.85);
+const red=material(0x982d40,.5);
+const cream=material(0xe8d9c5,.9);
+
+// ===================================
+// LIGHTING
+// ===================================
+
+scene.add(
+  new THREE.HemisphereLight(
+    0xcbd8ff,
+    0x3b241a,
+    1.45
+  )
+);
+
+const mainLight=new THREE.DirectionalLight(
+  0xffd5a0,
+  2.2
+);
+
+mainLight.position.set(-5,9,7);
+mainLight.castShadow=true;
+
+mainLight.shadow.mapSize.set(1024,1024);
+
+mainLight.shadow.camera.left=-9;
+mainLight.shadow.camera.right=9;
+mainLight.shadow.camera.top=9;
+mainLight.shadow.camera.bottom=-9;
+
+scene.add(mainLight);
+
+function pointLight(
+  color,intensity,distance,x,y,z
+){
+
+  const l=new THREE.PointLight(
+    color,
+    intensity,
+    distance,
+    2
+  );
+
+  l.position.set(x,y,z);
+
+  scene.add(l);
+
+  return l;
+}
+
+pointLight(0xffc57d,20,9,-4,3,-3);
+pointLight(0xffcf9b,12,7,4,3,2);
+
+// ===================================
+// ROOM STRUCTURE
+// ===================================
+
+box(16,.2,14,wood,0,-.1,0);
+
+box(16,7,.25,wall,0,3.4,-7);
+box(.25,7,14,wall,-8,3.4,0);
+box(.25,7,14,wall,8,3.4,0);
+box(16,.2,14,dark,0,7,0);
+
+for(let x=-7;x<=7;x+=2){
+  box(.045,5,.06,gold,x,3.5,-6.82);
+}
+
+box(16,.04,.06,gold,0,6,-6.82);
+
+// Rug
+
+const rugMat=material(0x743b43,1);
+
+box(8,.05,5,rugMat,0,.02,.5);
+
+// ===================================
+// WINDOW
+// ===================================
+
+const windowGroup=new THREE.Group();
+
+windowGroup.position.set(-3.4,3.1,-6.78);
+
+scene.add(windowGroup);
+
+box(2.4,2.4,.13,dark,0,0,0,windowGroup);
+
+box(
+  2.15,2.15,.04,
+  material(0x16263d,.2),
+  0,0,.08,
+  windowGroup
+);
+
+box(.07,2.2,.08,gold,0,0,.12,windowGroup);
+box(2.2,.07,.08,gold,0,0,.12,windowGroup);
+
+pointLight(0x7da6d7,5,5,-3.4,3.2,-5.8);
+
+// ===================================
+// FIREPLACE
+// ===================================
+
+const fireplace=new THREE.Group();
+
+fireplace.position.set(4.3,0,-6.3);
+
+scene.add(fireplace);
+
+box(
+  2.8,2.4,.45,
+  material(0x57413a),
+  0,1.2,0,
+  fireplace
+);
+
+box(
+  2.1,1.35,.12,
+  material(0x17151b),
+  0,1.15,.25,
+  fireplace
+);
+
+box(
+  3.1,.2,.7,
+  material(0x8b6650),
+  0,2.45,0,
+  fireplace
+);
+
+box(
+  2.3,.13,.55,
+  material(0x8b6650),
+  0,.47,.1,
+  fireplace
+);
+
+// Fire
+
+const fireGroup=new THREE.Group();
+
+fireGroup.position.set(0,.85,.35);
+
+fireplace.add(fireGroup);
+
+for(let i=0;i<6;i++){
+
+  const f=new THREE.Mesh(
+    new THREE.ConeGeometry(
+      .18+Math.random()*.12,
+      .8+Math.random()*.5,
+      12
+    ),
+    new THREE.MeshBasicMaterial({
+      color:i%2?0xffb34d:0xff6334,
+      transparent:true,
+      opacity:.8
+    })
+  );
+
+  f.position.set(
+    (Math.random()-.5)*.9,
+    .3,
+    0
+  );
+
+  fireGroup.add(f);
+}
+
+const fireLight=pointLight(
+  0xff702f,
+  18,
+  5,
+  4.3,
+  1.3,
+  -5.7
+);
+
+// ===================================
+// SOFA
+// ===================================
+
+const sofaMat=material(0x713d48,.95);
+
+const sofa=new THREE.Group();
+
+sofa.position.set(0,0,-3.6);
+
+scene.add(sofa);
+
+box(5.1,.45,1.3,dark,0,.45,0,sofa);
+
+box(
+  5.2,.95,.4,
+  sofaMat,
+  0,1,-.48,
+  sofa
+);
+
+box(
+  5.1,.45,1.1,
+  sofaMat,
+  0,.9,.08,
+  sofa
+);
+
+for(const x of [-2,-.7,.7,2]){
+
+  const pillow=box(
+    .85,.58,.28,
+    material(0xb47b78),
+    x,1.25,-.05,
+    sofa
+  );
+
+  pillow.rotation.z=-.06;
+}
+
+for(const x of [-2.2,2.2]){
+
+  for(const z of [-.4,.4]){
+
+    cylinder(
+      .06,.08,.35,
+      dark,
+      x,.15,z,
+      sofa
+    );
+
+  }
+}
+
+// ===================================
+// CHRISTMAS TREE
+// ===================================
+
+const tree=new THREE.Group();
+
+tree.position.set(-5,0,-4.6);
+
+scene.add(tree);
+
+cylinder(.35,.4,.55,dark,0,.28,0,tree);
+
+for(let i=0;i<6;i++){
+
+  const cone=new THREE.Mesh(
+    new THREE.ConeGeometry(
+      1.25-i*.14,
+      1.35,
+      32
+    ),
+    material(
+      i%2?0x164a34:0x205a40,
+      .95
+    )
+  );
+
+  cone.position.y=.8+i*.73;
+  cone.castShadow=true;
+
+  tree.add(cone);
+}
+
+sphere(.14,gold,0,5.15,0,tree);
+
+const ornamentMats=[
+  material(0xc33c50,.2,.25),
+  material(0xe8bd72,.2,.5),
+  material(0xf2e8db,.2,.15)
+];
+
+for(let i=0;i<55;i++){
+
+  const y=.6+Math.random()*4.1;
+  const a=Math.random()*Math.PI*2;
+
+  const r=Math.max(.2,1.2-y*.18);
+
+  sphere(
+    .045+Math.random()*.035,
+    ornamentMats[i%3],
+    Math.cos(a)*r,
+    y,
+    Math.sin(a)*r,
+    tree
+  );
+
+}
+
+// Tree lights
+
+const treeLights=[];
+
+for(let i=0;i<70;i++){
+
+  const t=i/69;
+
+  const y=.4+t*4.4;
+  const a=t*Math.PI*11;
+  const r=1.12-t*.82;
+
+  const light=sphere(
+    .035,
+    material(0xffd18b,.2),
+    Math.cos(a)*r,
+    y,
+    Math.sin(a)*r,
+    tree
+  );
+
+  treeLights.push(light);
+}
+
+// Tree topper
+
+const topper=new THREE.Mesh(
+  new THREE.OctahedronGeometry(.22),
+  gold
+);
+
+topper.position.y=5.38;
+
+tree.add(topper);
+
+// ===================================
+// TREE PRESENTS
+// ===================================
+
+const giftColors=[
+  0x9b263d,
+  0x1e6248,
+  0xd5ac69,
+  0xe7ded0
+];
+
+for(let i=0;i<6;i++){
+
+  const x=-5+(Math.random()-.5)*1.8;
+  const z=-3.6+Math.random()*.9;
+
+  const size=.42+Math.random()*.2;
+
+  const gmat=material(
+    giftColors[i%4],
+    .5
+  );
+
+  box(
+    size,size,size,
+    gmat,
+    x,size/2,z
+  );
+
+  box(
+    .07,size+.01,size+.02,
+    gold,
+    x,size/2,z
+  );
+
+  box(
+    size+.02,.07,size+.02,
+    gold,
+    x,size/2,z
+  );
+
+}
+
+// ===================================
+// SIDE TABLE AND LAMP
+// ===================================
+
+const sideTable=new THREE.Group();
+
+sideTable.position.set(-6.2,0,-1.5);
+
+scene.add(sideTable);
+
+cylinder(
+  .62,.62,.15,
+  wood,
+  0,.8,0,
+  sideTable
+);
+
+cylinder(
+  .07,.07,.8,
+  dark,
+  0,.4,0,
+  sideTable
+);
+
+cylinder(
+  .22,.28,.45,
+  cream,
+  0,1.1,0,
+  sideTable
+);
+
+const lampShade=new THREE.Mesh(
+  new THREE.CylinderGeometry(
+    .18,.38,.35,
+    24,1,true
+  ),
+  material(
+    0xe6c9a0,
+    .8,
+    0,
+    {
+      transparent:true,
+      opacity:.9
+    }
+  )
+);
+
+lampShade.position.y=1.5;
+
+sideTable.add(lampShade);
+
+pointLight(0xffd39a,8,4,-6.2,1.6,-1.5);
+
+// ===================================
+// COFFEE TABLE
+// ===================================
+
+const coffee=new THREE.Group();
+
+coffee.position.set(0,0,.8);
+
+scene.add(coffee);
+
+box(
+  3.8,.15,1.8,
+  wood,
+  0,.85,0,
+  coffee
+);
+
+for(const x of [-1.55,1.55]){
+
+  for(const z of [-.65,.65]){
+
+    box(
+      .12,.8,.12,
+      dark,
+      x,.4,z,
+      coffee
+    );
+
+  }
+}
+
+// Little book
+
+box(
+  .7,.06,.48,
+  red,
+  -.8,.96,0,
+  coffee
+);
+
+box(
+  .7,.035,.48,
+  cream,
+  -.8,1.01,0,
+  coffee
+);
+
+// Mug
+
+cylinder(
+  .13,.16,.23,
+  cream,
+  .3,1.07,0,
+  coffee
+);
+
+const handle=new THREE.Mesh(
+  new THREE.TorusGeometry(
+    .11,.025,8,20
+  ),
+  cream
+);
+
+handle.position.set(.45,1.08,0);
+
+coffee.add(handle);
+
+// ===================================
+// GARLAND LIGHTS
+// ===================================
+
+const garlandPoints=[];
+
+for(let i=0;i<=60;i++){
+
+  const x=-7+i*14/60;
+
+  garlandPoints.push(
+    new THREE.Vector3(
+      x,
+      5.8-Math.sin(i/60*Math.PI*2)*.65,
+      -6.65
+    )
+  );
+
+}
+
+const garland=new THREE.Mesh(
+  new THREE.TubeGeometry(
+    new THREE.CatmullRomCurve3(garlandPoints),
+    100,
+    .045,
+    8,
+    false
+  ),
+  material(0x23523b)
+);
+
+scene.add(garland);
+
+const bulbs=[];
+
+for(let i=0;i<35;i++){
+
+  const t=i/34;
+
+  const x=-7+t*14;
+  const y=5.8-Math.sin(t*Math.PI*2)*.65;
+
+  const b=sphere(
+    .055,
+    material(0xffd28c,.2),
+    x,y,-6.55
+  );
+
+  bulbs.push(b);
+
+}
+
+// ===================================
+// SNOW PARTICLES
+// ===================================
+
+const snowCount=650;
+
+const snowPositions=new Float32Array(
+  snowCount*3
+);
+
+const snowSpeeds=[];
+
+for(let i=0;i<snowCount;i++){
+
+  snowPositions[i*3]=
+    (Math.random()-.5)*18;
+
+  snowPositions[i*3+1]=
+    Math.random()*9;
+
+  snowPositions[i*3+2]=
+    (Math.random()-.5)*14;
+
+  snowSpeeds.push(
+    .004+Math.random()*.015
+  );
+
+}
+
+const snowGeometry=new THREE.BufferGeometry();
+
+snowGeometry.setAttribute(
+  'position',
+  new THREE.BufferAttribute(
+    snowPositions,
+    3
+  )
+);
+
+const snowPoints=new THREE.Points(
+  snowGeometry,
+  new THREE.PointsMaterial({
+    color:0xffffff,
+    size:.045,
+    transparent:true,
+    opacity:.7,
+    sizeAttenuation:true
+  })
+);
+
+scene.add(snowPoints);
+
+// ===================================
+// ANIMATION
+// ===================================
+
+const clock=new THREE.Clock();
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  const t=clock.getElapsedTime();
+
+  controls.update();
+
+  // Tree light twinkle
+
+  treeLights.forEach((b,i)=>{
+
+    b.material.emissive=
+      new THREE.Color(0xffc36e);
+
+    b.material.emissiveIntensity=
+      .5+Math.sin(t*3+i)*.5;
+
+  });
+
+  // Fairy light glow
+
+  bulbs.forEach((b,i)=>{
+
+    const intensity=
+      .6+Math.sin(t*2+i)*.4;
+
+    b.scale.setScalar(
+      .8+intensity*.3
+    );
+
+  });
+
+  // Fireplace movement
+
+  fireGroup.children.forEach((f,i)=>{
+
+    f.scale.y=
+      .8+Math.sin(t*7+i*2)*.22;
+
+    f.rotation.z=
+      Math.sin(t*4+i)*.1;
+
+  });
+
+  fireLight.intensity=
+    16+Math.sin(t*9)*4;
+
+  // Falling snow
+
+  const positions=
+    snowGeometry.attributes.position.array;
+
+  for(let i=0;i<snowCount;i++){
+
+    positions[i*3+1]-=
+      snowSpeeds[i];
+
+    positions[i*3]+=.002;
+
+    if(positions[i*3+1]<0){
+
+      positions[i*3+1]=9;
+
+      positions[i*3]=
+        (Math.random()-.5)*18;
+
+    }
+
+  }
+
+  snowGeometry.attributes.position.needsUpdate=true;
+
+  composer.render();
+
+}
+
+animate();
+
+// ===================================
+// RESIZE
+// ===================================
+
+addEventListener('resize',()=>{
+
+  camera.aspect=
+    innerWidth/innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    innerWidth,
+    innerHeight
+  );
+
+  composer.setSize(
+    innerWidth,
+    innerHeight
+  );
+
+  bloom.setSize(
+    innerWidth,
+    innerHeight
+  );
+
+});
+
+// ===================================
+// LOBBY PROGRESS SYSTEM
+// ===================================
+
+const order=[
+  'wish',
+  'gifts',
+  'games',
+  'party',
+  'mywish'
+];
+
+const messages={
+
+  wish:'Your first surprise is waiting 💌',
+
+  gifts:'A little something is waiting 🎁',
+
+  games:'Time to play a little 🎮',
+
+  party:'The Christmas table is ready 🎂',
+
+  mywish:'One last little wish ⭐'
+
+};
+
+let completed=[];
+
+try{
+
+  completed=JSON.parse(
+    localStorage.getItem('christmasProgress')
+  )||[];
+
+}catch(e){
+
+  completed=[];
+
+}
+
+// Only ending.html can set the final unlock flag.
+
+function isJourneyComplete(){
+
+  return localStorage.getItem(
+    'christmasJourneyComplete'
+  )==='true';
+
+}
+
+// Find the next incomplete stage.
+
+function currentStep(){
+
+  for(const step of order){
+
+    if(!completed.includes(step)){
+      return step;
+    }
+
+  }
+
+  return 'ending';
+
+}
+
+// Update all navigation buttons.
+
+function updateLobby(){
+
+  const current=currentStep();
+
+  const journeyComplete=isJourneyComplete();
+
+  document.querySelectorAll('.nav').forEach(nav=>{
+
+    const key=nav.dataset.key;
+
+    nav.classList.remove(
+      'current',
+      'locked'
+    );
+
+    let unlocked=false;
+
+    if(journeyComplete){
+
+      unlocked=true;
+
+    }else{
+
+      unlocked=
+        completed.includes(key) ||
+        key===current;
+
+    }
+
+    if(!unlocked){
+
+      nav.classList.add('locked');
+
+    }
+
+    if(
+      key===current &&
+      !journeyComplete
+    ){
+
+      nav.classList.add('current');
+
+    }
+
+    const old=nav.querySelector('.lock');
+
+    if(old){
+      old.remove();
+    }
+
+    if(!unlocked){
+
+      const lock=document.createElement('span');
+
+      lock.className='lock';
+      lock.textContent='🔒';
+
+      nav.appendChild(lock);
+
+    }
+
+  });
+
+  document.getElementById(
+    'journeyText'
+  ).textContent=
+
+    journeyComplete
+      ?'Your Christmas world is complete ❤️'
+
+      :current==='ending'
+        ?'Your final page is waiting ✨'
+
+        :messages[current];
+
+  document.getElementById(
+    'roomStatus'
+  ).textContent=
+
+    journeyComplete
+      ?'✦ ALL SURPRISES UNLOCKED ✦'
+
+      :current==='ending'
+        ?'✦ ONE LAST STEP REMAINS ✦'
+
+        :'✦ YOUR NEXT SURPRISE IS READY ✦';
+
+}
+
+// ===================================
+// TOAST MESSAGE
+// ===================================
+
+function toast(message){
+
+  const el=document.getElementById('toast');
+
+  el.textContent=message;
+
+  el.classList.add('show');
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer=setTimeout(()=>{
+
+    el.classList.remove('show');
+
+  },1800);
+
+}
+
+// ===================================
+// NAVIGATION LOCK SYSTEM
+// ===================================
+
+document.querySelectorAll('.nav').forEach(nav=>{
+
+  nav.addEventListener('click',()=>{
+
+    const key=nav.dataset.key;
+
+    const current=currentStep();
+
+    const journeyComplete=isJourneyComplete();
+
+    const unlocked=
+      journeyComplete ||
+      completed.includes(key) ||
+      key===current;
+
+    if(!unlocked){
+
+      toast(
+        current==='ending'
+          ?'Complete your final page first! 🔒'
+          :'Complete the previous surprise first! 🔒'
+      );
+
+      nav.animate(
+        [
+          {transform:'translateX(0)'},
+          {transform:'translateX(-5px)'},
+          {transform:'translateX(5px)'},
+          {transform:'translateX(0)'}
+        ],
+        {
+          duration:250
+        }
+      );
+
+      return;
+
+    }
+
+    window.location.href=nav.dataset.page;
+
+  });
+
+});
+
+// Initial state
+
+updateLobby();
+
+// ===================================
+// COMPLETE A STAGE
+// ===================================
+
+window.completeChristmasStep=function(key){
+
+  if(!order.includes(key)){
+    return;
+  }
+
+  if(!completed.includes(key)){
+
+    completed.push(key);
+
+    localStorage.setItem(
+      'christmasProgress',
+      JSON.stringify(completed)
+    );
+
+  }
+
+  updateLobby();
+
+};
+
+// ===================================
+// ENTRY
+// ===================================
+
+document.getElementById(
+  'enter'
+).addEventListener('click',()=>{
+
+  document.getElementById(
+    'entry'
+  ).classList.add('hide');
+
+});
+
+// ===================================
+// OPTIONAL AMBIENT SOUND
+// ===================================
+
+let audioContext=null;
+
+let soundOn=false;
+
+let soundTimer=null;
+
+function playAmbient(){
+
+  if(!soundOn)return;
+
+  try{
+
+    audioContext=new(
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+    const notes=[
+      261.6,
+      329.6,
+      392,
+      329.6,
+      293.7,
+      349.2
+    ];
+
+    let index=0;
+
+    function note(){
+
+      if(!soundOn||!audioContext){
+        return;
+      }
+
+      const osc=
+        audioContext.createOscillator();
+
+      const gain=
+        audioContext.createGain();
+
+      osc.type='sine';
+
+      osc.frequency.value=
+        notes[index++%notes.length];
+
+      gain.gain.setValueAtTime(
+        .0001,
+        audioContext.currentTime
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        .035,
+        audioContext.currentTime+.08
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        .0001,
+        audioContext.currentTime+1.2
+      );
+
+      osc.connect(gain);
+
+      gain.connect(audioContext.destination);
+
+      osc.start();
+
+      osc.stop(
+        audioContext.currentTime+1.3
+      );
+
+      soundTimer=setTimeout(note,1500);
+
+    }
+
+    note();
+
+  }catch(e){
+
+    console.warn('Audio unavailable:',e);
+
+  }
+
+}
+
+document.getElementById(
+  'sound'
+).addEventListener('click',()=>{
+
+  soundOn=!soundOn;
+
+  document.getElementById(
+    'sound'
+  ).textContent=
+
+    soundOn
+      ?'♫ SOUND ON'
+      :'♫ SOUND OFF';
+
+  if(soundOn){
+
+    playAmbient();
+
+  }else{
+
+    clearTimeout(soundTimer);
+
+    if(audioContext){
+
+      audioContext.close();
+
+      audioContext=null;
+
+    }
+
+  }
+
+});
+
+const journeyComplete =
+  localStorage.getItem("christmasJourneyComplete") === "true";
+
+if (journeyComplete) {
+  // Unlock all sections
+  document.querySelectorAll(".locked").forEach(item => {
+    item.classList.remove("locked");
+  });
+}
+</script>
+
+</body>
+</html>
